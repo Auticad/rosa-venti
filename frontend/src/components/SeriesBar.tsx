@@ -18,7 +18,7 @@ export default function SeriesBar({ children, extra }: { children: (s: WindSerie
       {extra}
       <p className="text-secondary mb-0 w-100" role="status">
         {d.loading ? <><span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />Scarico i dati di {d.place.name}. Dieci anni possono richiedere qualche secondo.</>
-          : d.series ? <>{d.series.n.toLocaleString('it-IT')} ore, dal {day(d.series.from)} al {day(d.series.to)}. Fonte: {d.series.source === 'file CSV' ? 'file CSV' : <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">{d.series.source}</a>}{d.series.source !== 'file CSV' && ' (CC BY 4.0)'}. Vento a 10 m, ore {d.series.clock === 'solare' ? 'solari locali' : 'come nel file'}.</> : null}
+          : d.series ? <>{d.series.n.toLocaleString('it-IT')} ore, dal {day(d.series.from)} al {day(d.series.to)}. Fonte: {!d.series.source.startsWith('Open-Meteo') ? d.series.source : <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">{d.series.source}</a>}{d.series.source.startsWith('Open-Meteo') && ' (CC BY 4.0)'}.{d.series.source.startsWith('Open-Meteo') && ' Vento a 10 m.'} Ore {d.series.clock === 'solare' ? 'solari locali' : 'come nel file'}.{Date.parse(d.series.to) - Date.parse(d.series.from) < 350 * 864e5 && ' Meno di un anno: mancano alcune stagioni.'}</> : null}
       </p>
       {d.error && <div className="alert alert-warning mb-0 w-100" role="alert">{d.error} <button type="button" className="btn btn-sm ms-2" onClick={d.retry}>Riprova</button></div>}
     </div></section>

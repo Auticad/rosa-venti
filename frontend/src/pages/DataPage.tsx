@@ -1,4 +1,5 @@
 import { Suspense, lazy, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import CsvLoader from '../components/CsvLoader'
 import FilterBar, { describe } from '../components/FilterBar'
 import SeriesBar from '../components/SeriesBar'
@@ -57,5 +58,5 @@ function View({ series }: { series: WindSeries }) {
 
 export default function DataPage() {
   return (<><h1 className="page-h1">Rosa statistica</h1><p className="lead-text">Quanto spesso e quanto forte soffia il vento da ogni direzione.</p><SeriesBar>{(s) => <View series={s} />}</SeriesBar><CsvLoader />
-    <p className="text-secondary">I dati online vengono da modelli con maglie di 9-25 km. Descrivono bene il vento generale, meno bene brezze, valli e città. Per un punto preciso carica i dati di una stazione.</p></>)
+    <p className="text-secondary">I dati online vengono da modelli con maglie di 9-25 km. Descrivono bene il vento generale, meno bene brezze, valli e città. Per un punto preciso usa le misure di una stazione: <Link to="/strumenti/stazione">quanto sbaglia il modello?</Link></p></>)
 }

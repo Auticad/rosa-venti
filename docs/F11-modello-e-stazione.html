@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F11: modello e stazione · Rosa dei venti</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html, body { background: #fff; }
+body { margin: 0; color: #1c1c1c; font: 16px/1.62 "IBM Plex Sans", "Segoe UI", Arial, sans-serif; }
+.page { max-width: 860px; margin: 0 auto; padding: 40px 28px 72px; }
+.cover { border-bottom: 3px solid #e6a817; padding-bottom: 20px; margin-bottom: 24px; }
+.kicker, .meta { font-size: 13px; color: #5f5f5f; margin: 0; }
+h1 { font-size: 36px; line-height: 1.15; margin: 10px 0; color: #e6a817; }
+.subtitle { font-size: 18px; margin: 0 0 8px; }
+h2 { font-size: 25px; line-height: 1.25; color: #e6a817; margin: 46px 0 14px; }
+h3 { font-size: 18px; margin: 26px 0 8px; }
+p, ul, ol { margin: 0 0 14px; }
+li { margin: 4px 0; }
+a { color: #8a6200; }
+.summary, .toc { background: #fffdf0; border-left: 3px solid #e6a817; padding: 14px 20px; margin: 0 0 24px; }
+.summary p { margin: 0; }
+.toc ol { margin: 4px 0 0; padding-left: 22px; }
+.toc a { color: #1c1c1c; text-decoration: none; }
+code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: .88em; background: #f0ede8; color: #8b4513; padding: 1px 5px; border-radius: 3px; }
+.label { display: inline-block; background: #f5edd8; color: #5c4a14; font: 12px "IBM Plex Mono", Consolas, monospace; padding: 3px 10px; border-left: 3px solid #e6a817; }
+pre { margin: 0 0 18px; background: #fffdf0; border-left: 3px solid #e6a817; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+pre code { background: none; color: #000; padding: 0; font-size: inherit; }
+pre .k { color: #b8860b; font-weight: 600; }
+pre .s { color: #2e7d32; }
+pre .v { color: #6a1b9a; font-style: italic; }
+pre .c { color: #6a6a6a; font-style: italic; }
+pre .f { color: #1565c0; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14.5px; }
+thead th { background: #e6a817; color: #1c1c1c; text-align: left; padding: 8px 10px; }
+td { padding: 8px 10px; border-bottom: 1px solid #e7e2d6; vertical-align: top; }
+.warn { background: #fff8e1; border-left: 3px solid #e6a817; padding: 12px 16px; margin: 0 0 18px; }
+.ok { background: #e8f5e9; border-left: 3px solid #2e7d32; padding: 12px 16px; margin: 0 0 18px; }
+@media print {
+  @page { size: A4; margin: 14mm 0; }
+  body { font-size: 11pt; }
+  .page { max-width: none; padding: 0 12mm; }
+  pre { white-space: pre-wrap; }
+  pre, table, .warn, .ok, .summary, .toc { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="cover">
+<p class="kicker">Rosa dei venti</p>
+<h1>F11: modello e stazione</h1>
+<p class="subtitle">Di quanto sbaglia il modello nella tua zona.</p>
+<p class="meta">26 dicembre 2026</p>
+</header>
+
+<div class="summary"><p><strong>In sintesi.</strong> Un nuovo strumento confronta il modello di Open-Meteo con le misure di una stazione meteo, nelle stesse ore. In Lombardia le misure arrivano da sole da ARPA. Altrove si carica un CSV.</p></div>
+
+<nav class="toc"><strong>Indice</strong>
+<ol>
+<li><a href="#s1">Usarlo</a></li>
+<li><a href="#s2">Le stazioni vicino a Mantova</a></li>
+<li><a href="#s3">Da dove vengono le misure</a></li>
+<li><a href="#s4">Come si confrontano</a></li>
+<li><a href="#s5">Con un CSV</a></li>
+<li><a href="#s6">Limiti</a></li>
+<li><a href="#s7">Che cosa è stato provato</a></li>
+</ol></nav>
+
+<h2 id="s1">1. Usarlo</h2>
+<ol>
+<li>Apri <strong>Strumenti</strong>, poi <strong>Modello e stazione</strong>.</li>
+<li>La stazione più vicina al tuo luogo è già scelta. Puoi cambiarla dall'elenco.</li>
+<li>Leggi la frase in alto: dice quanto vento in più o in meno dà il modello e quante volte la direzione è giusta.</li>
+<li>Guarda le due rose e l'andamento nel giorno per capire dove nasce la differenza.</li>
+<li>«Usa le misure in Dati e Strumenti» sostituisce il modello con la stazione in tutta l'app, finché non torni ai dati online.</li>
+</ol>
+<h2 id="s2">2. Le stazioni vicino a Mantova</h2>
+<p>Misure vere lette il 26 dicembre 2026 con il codice dell'app, dal 27 maggio al 26 dicembre 2026:</p>
+<table>
+<thead><tr><th>Stazione</th><th>Distanza</th><th>Ore valide</th><th>Media</th><th>Calme</th></tr></thead>
+<tbody>
+<tr><td>Mantova Lunetta2 SMR</td><td>2,6 km</td><td>5.119 su 5.124</td><td>1,59 m/s</td><td>10%</td></tr>
+<tr><td>Bigarello</td><td>8,4 km</td><td>5.123 su 5.124</td><td>0,97 m/s</td><td>26%</td></tr>
+<tr><td>Gonzaga Palidano</td><td>21,9 km</td><td>5.123 su 5.124</td><td>1,35 m/s</td><td>10%</td></tr>
+<tr><td>Gambara v.Parma</td><td>39,9 km</td><td>5.057 su 5.124</td><td>0,58 m/s</td><td>53%</td></tr>
+</tbody>
+</table>
+<div class="warn"><strong>Da notare.</strong> Fra stazioni della stessa pianura la media cambia di quasi tre volte. Contano molto la posizione e gli ostacoli attorno allo strumento. Prova più stazioni prima di dire che il modello sbaglia.</div>
+<h2 id="s3">3. Da dove vengono le misure</h2>
+<p>Da <a href="https://www.dati.lombardia.it/d/647i-nhxk">dati.lombardia.it</a>, pubblico dominio (CC0), senza chiave. Il browser legge il portale direttamente. Le stazioni attive con velocità e direzione sono 132.</p>
+<ul>
+<li>Una misura ogni 10 minuti, in ora solare.</li>
+<li>Si tengono solo le righe con stato valido. I codici speciali per calma, direzione variabile e dato mancante non diventano mai numeri.</li>
+<li>Il portale offre gli ultimi mesi: alla data di oggi circa sette.</li>
+</ul>
+<h2 id="s4">4. Come si confrontano</h2>
+<ol>
+<li>Le misure passano da ora solare a UTC.</li>
+<li>Si fa la media da mezz'ora prima a mezz'ora dopo ogni ora intera, perché il modello indica il vento a quell'istante. Servono almeno 4 misure su 6.</li>
+<li>La direzione è una media vettoriale pesata con la velocità.</li>
+<li>Si tengono solo le ore presenti in entrambe le serie.</li>
+</ol>
+<span class="label">frontend/src/engine/compare.ts</span>
+<pre><code>errore_medio  = media(modello - stazione)        <span class="c">// esagera sempre dalla stessa parte?</span>
+errore_tipico = media(|modello - stazione|)      <span class="c">// quanto sbaglia in una singola ora?</span>
+energia       = media(modello^3) / media(stazione^3)</code></pre>
+<p>Un modello che dà il 25% di vento in più quasi raddoppia l'energia: 1,25 al cubo fa 1,95. È il motivo per cui questo confronto conta soprattutto per «Energia eolica».</p>
+<h2 id="s5">5. Con un CSV</h2>
+<p>Carica il file in Dati, dopo aver scelto il luogo della stazione. Poi in «Modello e stazione» scegli il file e il suo orario: solare, ufficiale con ora legale, oppure UTC. Se sbagli orario la correlazione cala: è il primo valore da guardare.</p>
+<h2 id="s6">6. Limiti</h2>
+<ul>
+<li>L'altezza dell'anemometro non compare nell'elenco usato dall'app. Il modello si riferisce a 10 m: se lo strumento è più basso, parte della differenza nasce da lì.</li>
+<li>Il modello descrive una maglia di chilometri, la stazione un punto.</li>
+<li>Mancano inverno pieno e primavera: il risultato vale per i mesi misurati.</li>
+<li>La direzione si confronta solo da 2 m/s in su, soglia scelta per l'app.</li>
+</ul>
+<h2 id="s7">7. Che cosa è stato provato</h2>
+<table>
+<thead><tr><th>Prova</th><th>Esito</th></tr></thead>
+<tbody>
+<tr><td>Motore e contenuti</td><td>47 prove superate, 4 nuove</td></tr>
+<tr><td>Backend</td><td>13 prove superate</td></tr>
+<tr><td>Errori, correlazione, rotazione, energia</td><td>coincidono con numpy</td></tr>
+<tr><td>Lettura di ARPA dal browser</td><td>riuscita con dati veri, circa un secondo</td></tr>
+<tr><td>CSV in ora legale</td><td>allineato solo con l'orario giusto</td></tr>
+<tr><td>Pagina completa su PC e telefono</td><td>superata con dati finti</td></tr>
+<tr><td>Confronto con il modello vero</td><td><strong>da provare</strong>: da qui Open-Meteo non è raggiungibile</td></tr>
+</tbody>
+</table>
+</div>
+</body>
+</html>

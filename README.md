@@ -15,6 +15,7 @@ Per orientarsi con la rosa dei venti e studiare il vento: dal nome delle direzio
 - **Vento adesso**: direzione, velocità e raffiche previste sulla rosa, ora per ora, con i tuoi luoghi preferiti.
 - **Dati**: rosa statistica di qualunque luogo con fino a dieci anni di vento orario, oppure con il CSV di una stazione. Esporta PNG e CSV.
 - **Strumenti**: energia eolica, ventilazione naturale, zone sottovento, frangivento, trattamenti agricoli, vela, piste di volo, spot. Ognuno dichiara formula, ipotesi, limiti e fonti.
+- **Modello e stazione**: di quanto sbaglia il modello, confrontato con le misure di ARPA Lombardia o con un CSV.
 - **Studio** a livello universitario: nove capitoli con derivazioni, laboratori, esercizi svolti e quiz.
 - **Ricerca nei testi** senza rete e, solo sul PC, **chat** che cita i brani usati, rifiuta le domande fuori tema e ha un tetto di spesa.
 
@@ -54,6 +55,6 @@ I testi sono scritti con l'aiuto dell'AI a partire dalle fonti indicate e non so
 
 ## Dati e licenza
 
-Dati meteo di [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0, uso non commerciale. Mappe © OpenStreetMap.
+Dati meteo di [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0, uso non commerciale. Misure di ARPA Lombardia da [dati.lombardia.it](https://www.dati.lombardia.it/), CC0. Mappe © OpenStreetMap.
 
 Codice con licenza MIT. I coefficienti del World Magnetic Model sono di pubblico dominio (NOAA e British Geological Survey).

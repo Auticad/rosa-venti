@@ -101,5 +101,20 @@ Per il surf da onda si cerca di solito vento debole da terra, che ordina le onde
     limits: 'Non considera onde, fondale, termiche, turbolenza e raffiche. Il vento da terra può portare al largo. Chiedi sempre alla scuola o al club locale prima di uscire.',
     sources: ['stull17', 'openmeteo'],
   },
+  {
+    slug: 'stazione', title: 'Modello e stazione', group: 'Affidabilità dei dati',
+    intro: 'Quanto sbaglia il modello in un punto, confrontato con le misure di una stazione meteo.',
+    method: r`Le misure di ARPA Lombardia arrivano ogni 10 minuti in ora solare. L'app le riporta a UTC e ne fa la media attorno a ogni ora intera, da mezz'ora prima a mezz'ora dopo, perché il modello indica il vento a quell'istante. Un'ora conta solo con almeno il 60% delle misure. La direzione è una media vettoriale pesata con la velocità.
+
+Sulle stesse ore, con $m_i$ modello e $s_i$ stazione, si calcolano errore medio ed errore tipico:
+
+$$\text{errore medio} = \frac1n\sum (m_i - s_i), \qquad \text{errore tipico} = \frac1n\sum \left|m_i - s_i\right|$$
+
+Il primo dice se il modello esagera sempre dalla stessa parte, il secondo quanto sbaglia in una singola ora. La correlazione dice se vento forte e debole arrivano negli stessi momenti. L'energia confronta le medie dei cubi, $\overline{m^3}/\overline{s^3}$: un piccolo errore di velocità diventa grande.
+
+Lo scarto di direzione si misura sull'angolo più breve e solo quando entrambi segnano almeno 2 m/s: con vento debole la direzione è troppo instabile. La soglia è una scelta dell'app.`,
+    limits: 'La stazione non è la verità assoluta: edifici e alberi vicini la frenano, e l\'altezza dell\'anemometro non compare nell\'elenco usato dall\'app, mentre il modello si riferisce a 10 m. Il modello descrive una maglia di chilometri, la stazione un punto. Il portale mette a disposizione solo gli ultimi mesi. Il risultato vale per quel luogo e quel periodo.',
+    sources: ['arpaDati', 'arpaStazioni', 'wmo', 'openmeteo'],
+  },
 ]
 export const toolBySlug = (slug?: string) => TOOLS.find((t) => t.slug === slug)

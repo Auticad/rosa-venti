@@ -17,6 +17,8 @@ export interface WindSeries {
   dir: Float32Array        // NaN se la direzione manca
   v10: Float32Array
   v100: Float32Array | null
+  /** Istanti del file, in millisecondi, senza correggere il fuso: solo per i CSV. */
+  at?: Float64Array
   /** Che cosa indica `hour`. */
   clock: 'solare' | 'file'
 }
@@ -34,7 +36,7 @@ export function select(s: WindSeries, f: Filter): WindSeries {
   const keep: number[] = []
   for (let i = 0; i < s.n; i++) if ((!f.months.length || f.months.includes(s.month[i])) && (all || inHours(s.hour[i], f.hours))) keep.push(i)
   const f32 = (a: Float32Array) => Float32Array.from(keep, (i) => a[i]), u8 = (a: Uint8Array) => Uint8Array.from(keep, (i) => a[i])
-  return { ...s, n: keep.length, month: u8(s.month), hour: u8(s.hour), dir: f32(s.dir), v10: f32(s.v10), v100: s.v100 && f32(s.v100) }
+  return { ...s, n: keep.length, month: u8(s.month), hour: u8(s.hour), dir: f32(s.dir), v10: f32(s.v10), v100: s.v100 && f32(s.v100), at: s.at && Float64Array.from(keep, (i) => s.at![i]) }
 }
 
 /** Sotto questa velocita' il vento si conta come calma: 0,5 m/s, circa 1 nodo. */

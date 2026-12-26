@@ -1918,5 +1918,55 @@
     "url": "https://open-meteo.com/en/docs/historical-weather-api"
    }
   ]
+ },
+ {
+  "key": "strumento/stazione/metodo",
+  "kind": "STRUMENTO",
+  "heading": "Modello e stazione: come si calcola",
+  "body": "Quanto sbaglia il modello in un punto, confrontato con le misure di una stazione meteo.\n\nLe misure di ARPA Lombardia arrivano ogni 10 minuti in ora solare. L'app le riporta a UTC e ne fa la media attorno a ogni ora intera, da mezz'ora prima a mezz'ora dopo, perché il modello indica il vento a quell'istante. Un'ora conta solo con almeno il 60% delle misure. La direzione è una media vettoriale pesata con la velocità.\n\nSulle stesse ore, con $m_i$ modello e $s_i$ stazione, si calcolano errore medio ed errore tipico:\n\n$$\\text{errore medio} = \\frac1n\\sum (m_i - s_i), \\qquad \\text{errore tipico} = \\frac1n\\sum \\left|m_i - s_i\\right|$$\n\nIl primo dice se il modello esagera sempre dalla stessa parte, il secondo quanto sbaglia in una singola ora. La correlazione dice se vento forte e debole arrivano negli stessi momenti. L'energia confronta le medie dei cubi, $\\overline{m^3}/\\overline{s^3}$: un piccolo errore di velocità diventa grande.\n\nLo scarto di direzione si misura sull'angolo più breve e solo quando entrambi segnano almeno 2 m/s: con vento debole la direzione è troppo instabile. La soglia è una scelta dell'app.",
+  "link": "/strumenti/stazione",
+  "sources": [
+   {
+    "title": "ARPA Lombardia, dati dei sensori meteo (dati.lombardia.it, CC0)",
+    "url": "https://www.dati.lombardia.it/d/647i-nhxk"
+   },
+   {
+    "title": "ARPA Lombardia, elenco delle stazioni (dati.lombardia.it)",
+    "url": "https://www.dati.lombardia.it/d/nf78-nj6b"
+   },
+   {
+    "title": "OMM, Guida n. 8, cap. 5: misura del vento al suolo (PDF)",
+    "url": "https://old.wmo.int/extranet/pages/prog/www/IMOP/publications/CIMO-Guide/Prelim_2018_ed/8_I_5_en_MR_tc.pdf"
+   },
+   {
+    "title": "Open-Meteo, archivio storico (dati CC BY 4.0)",
+    "url": "https://open-meteo.com/en/docs/historical-weather-api"
+   }
+  ]
+ },
+ {
+  "key": "strumento/stazione/limiti",
+  "kind": "STRUMENTO",
+  "heading": "Modello e stazione: limiti",
+  "body": "La stazione non è la verità assoluta: edifici e alberi vicini la frenano, e l'altezza dell'anemometro non compare nell'elenco usato dall'app, mentre il modello si riferisce a 10 m. Il modello descrive una maglia di chilometri, la stazione un punto. Il portale mette a disposizione solo gli ultimi mesi. Il risultato vale per quel luogo e quel periodo.",
+  "link": "/strumenti/stazione",
+  "sources": [
+   {
+    "title": "ARPA Lombardia, dati dei sensori meteo (dati.lombardia.it, CC0)",
+    "url": "https://www.dati.lombardia.it/d/647i-nhxk"
+   },
+   {
+    "title": "ARPA Lombardia, elenco delle stazioni (dati.lombardia.it)",
+    "url": "https://www.dati.lombardia.it/d/nf78-nj6b"
+   },
+   {
+    "title": "OMM, Guida n. 8, cap. 5: misura del vento al suolo (PDF)",
+    "url": "https://old.wmo.int/extranet/pages/prog/www/IMOP/publications/CIMO-Guide/Prelim_2018_ed/8_I_5_en_MR_tc.pdf"
+   },
+   {
+    "title": "Open-Meteo, archivio storico (dati CC BY 4.0)",
+    "url": "https://open-meteo.com/en/docs/historical-weather-api"
+   }
+  ]
  }
 ]

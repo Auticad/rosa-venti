@@ -4,6 +4,8 @@ import { test } from 'node:test'
 import { archiveUrl, forecastUrl, nearestHour, periodOf, toHours, toSeries } from '../src/data/openmeteo.ts'
 import { MAX_FAVORITES, PLACES, withFavorite, withoutFavorite } from '../src/data/places.ts'
 import { BEAUFORT, beaufort } from '../src/engine/beaufort.ts'
+import { join, readSensor, sensorUrl, toStations } from '../src/data/arpa.ts'
+import { asSeries, compare, hourly, toUtc, type Sample } from '../src/engine/compare.ts'
 import { guessColumns, parseCsv, parseTime, seriesFromCsv } from '../src/engine/csv.ts'
 import { sectorOf } from '../src/engine/rose.ts'
 import { SPRAY, airDensity, apparentWind, atHeight, bearingTo, destination, downwind, foehn, geostrophic, logProfile, orientations, pointOfSail, runwayWind, sailing, spotOk, sprayHour, usability, ventilation, windEnergy, windbreak } from '../src/engine/tools.ts'
@@ -63,7 +65,7 @@ test('Open-Meteo: indirizzo, periodo, ora solare, buchi', () => {
 test('CSV: separatori, virgola decimale, date italiane, righe sbagliate', () => {
   const t = parseCsv('Data;Ora;Direzione vento;Velocità vento\n01/07/2025;14:00;225;3,6\n02/07/2025;15:00;999;7,2\nerrata;;;\n'), c = guessColumns(t.header); assert.deepEqual(c, { time: 0, time2: 1, dir: 2, speed: 3 })
   const { series: s, skipped } = seriesFromCsv(t, c, 'km/h', 'x', 45, 10); assert.equal(skipped, 1); assert.equal(s.n, 2); near(s.v10[0], 1, 1e-6); assert.equal(s.hour[0], 14); assert.equal(s.month[0], 7); assert.ok(Number.isNaN(s.dir[1])); assert.equal(s.from, '2025-07-01')
-  assert.deepEqual(parseTime('2025-12-31T23:00'), { month: 12, hour: 23, day: '2025-12-31' }); assert.equal(parseTime('ciao'), null); assert.equal(parseCsv('aa,bb\n"1,5",2').rows[0][0], '1,5')
+  assert.deepEqual(parseTime('2025-12-31T23:00'), { month: 12, hour: 23, day: '2025-12-31', at: Date.UTC(2025, 11, 31, 23) }); assert.equal(parseTime('ciao'), null); assert.equal(parseCsv('aa,bb\n"1,5",2').rows[0][0], '1,5')
 })
 test('previsione: ora locale del luogo anche se il dispositivo sta in un altro fuso', () => {
   // Tokyo: le 00:00 locali del 27 sono le 15:00 UTC del 26
@@ -79,4 +81,26 @@ test('preferiti: aggiunta, nuovo nome, doppioni, limite', () => {
   const casa = { ...PLACES[0], name: ' Casa ' }, one = withFavorite([], casa); assert.deepEqual(one.map((p) => p.name), ['Casa'])
   assert.deepEqual(withFavorite(one, { ...casa, name: 'Ufficio' }).map((p) => p.name), ['Ufficio']); assert.equal(withFavorite(one, { ...casa, name: '  ' }), one); assert.equal(withoutFavorite(one, PLACES[0]).length, 0)
   let many = one; for (let i = 0; i < 30; i++) many = withFavorite(many, { name: `p${i}`, lat: i, lon: 0 }); assert.equal(many.length, MAX_FAVORITES)
+})
+const H = 36e5, T0 = Date.UTC(2026, 6, 1)
+test('misure ogni 10 minuti: finestra centrata, media vettoriale, ore incomplete scartate', () => {
+  // valori da -20 a +30 minuti attorno alle 12, direzioni a cavallo del nord
+  const at = T0 + 12 * H, raw = [-20, -10, 0, 10, 20, 30].map((m, i): Sample => ({ at: at + m * 6e4, v: i + 1, dir: i % 2 ? 350 : 10 })), more = [40, 50].map((m): Sample => ({ at: at + m * 6e4, v: 9, dir: 90 }))
+  const h = hourly([...more, ...raw]); assert.equal(h.length, 1); assert.equal(h[0].at, at); near(h[0].v, 3.5, 1e-9); assert.ok(h[0].dir > 350 || h[0].dir < 10)
+  assert.ok(Number.isNaN(hourly(raw.map((r) => ({ ...r, dir: NaN })))[0].dir)); const one = hourly([{ at, v: 2, dir: 90 }, { at: at + H, v: 3, dir: 180 }]); assert.equal(one.length, 2); near(one[1].dir, 180, 1e-9)
+})
+test('confronto: scarto, rotazione, energia, correlazione come numpy', () => {
+  const c0 = ref.confronto, S = c0.s.map((v: number, i: number): Sample => ({ at: T0 + i * H, v, dir: c0.ds[i] })), M = c0.m.map((v: number, i: number): Sample => ({ at: T0 + i * H, v, dir: c0.dm[i] })), c = compare(M, S, 10)!
+  for (const k of ['bias', 'mae', 'rmse', 'r', 'cube', 'turn', 'turnAbs', 'within30'] as const) near(c[k], c0[k], 1e-6, k)
+  assert.equal(c.turns, c0.turns); assert.equal(c.months.reduce((a, m) => a + m.n, 0), c.n); assert.equal(compare(M.slice(0, 5), S, 10), null); assert.equal(asSeries(S, 'x', 45, 15, '').hour[0], 1)
+})
+test('ARPA: ora solare in UTC, stati, codici speciali, stazioni complete', () => {
+  const v = readSensor('"data","valore","stato"\n"2026-07-01T01:00:00.000","2.50","VA"\n"2026-07-01T01:10:00.000","3","NA"\n"2026-07-01T01:20:00.000","-9999","VA"\n"2026-07-01T01:30:00.000","1","VV"\n'), d = readSensor('h\n"2026-07-01T01:00:00.000","360","VA"\n"2026-07-01T01:30:00.000","777","VA"\n')
+  assert.equal(v.size, 3); assert.ok(v.has(T0)); const s = join(v, d); assert.equal(s.length, 2); assert.equal(s[0].dir, 0); assert.ok(Number.isNaN(s[1].dir))
+  const row = { idstazione: '166', nomestazione: 'Lunetta', lat: '45.1', lng: '10.8' }; assert.deepEqual(toStations([{ ...row, idsensore: '1', tipologia: 'Velocità Vento' }, { ...row, idsensore: '2', tipologia: 'Direzione Vento' }, { ...row, idstazione: '9', idsensore: '3', tipologia: 'Velocità Vento' }]).map((x) => [x.speed, x.dir]), [['1', '2']])
+  assert.match(decodeURIComponent(sensorUrl('14327')), /idsensore='14327' AND idoperatore='1'/)
+})
+test('orari del file: solare, UTC, ora legale', () => {
+  const noon = Date.UTC(2026, 6, 1, 12), winter = Date.UTC(2026, 0, 1, 12); assert.equal(toUtc(noon, 'utc'), noon); assert.equal(toUtc(noon, 'solare'), noon - H); assert.equal(toUtc(noon, 'ufficiale'), noon - 2 * H); assert.equal(toUtc(winter, 'ufficiale'), winter - H)
+  assert.equal(toUtc(Date.UTC(2026, 2, 29, 1, 50), 'ufficiale'), Date.UTC(2026, 2, 29, 0, 50)); assert.equal(toUtc(Date.UTC(2026, 2, 29, 3, 0), 'ufficiale'), Date.UTC(2026, 2, 29, 1, 0))
 })

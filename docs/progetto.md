@@ -35,6 +35,7 @@ La colonna «Origine» distingue le scelte di Pietro (P) dalle proposte di Claud
 | Vista 3D | rosa classica in rilievo e rosa statistica a colonne, guidate dal telefono; la rosa piana resta il riferimento per leggere i valori | P |
 | Calma | sotto 0,5 m/s | C |
 | Ore | solari locali, senza ora legale, così le brezze restano allineate al Sole | C |
+| Misure di stazione | ARPA Lombardia da dati.lombardia.it (CC0), lette dal browser; altrove CSV. Media centrata sull'ora, direzione confrontata da 2 m/s | C |
 | Pubblicazione | repository `rosa-venti`, licenza MIT, GitHub Pages | C |
 
 ## Struttura
@@ -80,8 +81,8 @@ Ogni fase comprende test e guida HTML in `docs/` e parte dopo il via di Pietro.
 | F7 | Ricerca e chat: citazione del brano, rifiuto dei temi estranei, voce, tetti; sul telefono risposte dai testi | la fonte giusta è fra le prime 5 nell'85% delle prove | confermata da Pietro |
 | F8 | Quiz, esportazione CSV e PNG, uso offline | ogni risposta ha spiegazione e fonte | confermata da Pietro |
 | F9 | Verifica finale, README, testi per About e topics | test superati e prova di Pietro su PC e iPhone | confermata da Pietro |
-| F10 | Vento previsto sulla rosa ora per ora, luoghi preferiti in tutti gli strumenti | la rosa mostra il vento dell'ora corrente e i preferiti compaiono ovunque | sviluppata, da provare |
-| F11 | Confronto fra modello e stazione: errore medio, scarto di direzione, due rose affiancate | funziona su almeno un mese di dati di una stazione vera | proposta |
+| F10 | Vento previsto sulla rosa ora per ora, luoghi preferiti in tutti gli strumenti | la rosa mostra il vento dell'ora corrente e i preferiti compaiono ovunque | sviluppata, pubblicata |
+| F11 | Confronto fra modello e stazione: errore medio, scarto di direzione, due rose affiancate | funziona su almeno un mese di dati di una stazione vera | sviluppata, da provare |
 
 ## Verificato durante lo sviluppo
 
@@ -90,8 +91,7 @@ Ogni fase comprende test e guida HTML in `docs/` e parte dopo il via di Pietro.
 
 ## Da provare
 
-- F10: previsione vera di Open-Meteo e scie 3D sull'iPhone.
-- F11, prima di iniziare: quali dati orari di vento sono scaricabili per la zona di Mantova.
+- F11: confronto fra ARPA e modello vero di Open-Meteo. La lettura di ARPA è già provata con dati veri: 132 stazioni, Mantova Lunetta 5.119 ore valide su 5.124.
 
 ## Rimandati a dopo F9
 

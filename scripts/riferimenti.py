@@ -45,6 +45,19 @@ out = dict(v=v.tolist(), d=d.tolist(), month=month.tolist(), hour=hour.tolist(),
            vector=float(abs(u)), vectorDir=float(np.degrees(np.angle(u)) % 360), k=float(k), c=float(c),
            wmean=float(stats.weibull_min.mean(k, scale=c)), wcube=float(integrate.quad(lambda x: x ** 3 * stats.weibull_min.pdf(x, k, scale=c), 0, 80)[0]),
            energy=float(p.mean() * 0.9 * 8760), usability=use, downwind=down, ach=float(np.median(ach)), achOk=float((ach >= 20).mean()))
+# confronto fra modello e stazione
+r2 = np.random.default_rng(5)
+m_ = 600
+st = np.round(r2.weibull(1.8, m_) * 3, 2)
+mo = np.round(st * 1.2 + r2.normal(0, .8, m_).clip(-1, 1) + .3, 2).clip(0)
+ds = np.round(r2.uniform(0, 360, m_))
+dm = np.array([float(round((a + 15 + x) % 360)) for a, x in zip(ds, r2.normal(0, 25, m_))])
+ok = (st >= 2) & (mo >= 2)
+turn = np.degrees(np.angle(np.exp(1j * np.radians(dm - ds))))[ok]
+out['confronto'] = dict(s=st.tolist(), m=mo.tolist(), ds=ds.tolist(), dm=dm.tolist(), bias=float((mo - st).mean()), mae=float(abs(mo - st).mean()),
+                        rmse=float(np.sqrt(((mo - st) ** 2).mean())), r=float(np.corrcoef(mo, st)[0, 1]), cube=float((mo ** 3).mean() / (st ** 3).mean()),
+                        turns=int(ok.sum()), turn=float(np.degrees(np.angle(np.exp(1j * np.radians(turn)).mean()))),
+                        turnAbs=float(abs(turn).mean()), within30=float((abs(turn) <= 30.0000001).mean()))
 path = pathlib.Path(__file__).resolve().parent.parent / 'frontend/tests/riferimenti.json'
 path.write_text(json.dumps(out))
 print({k: v for k, v in out.items() if not isinstance(v, list)})

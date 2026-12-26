@@ -1,3 +1,4 @@
+import type { Sample } from '../engine/compare.ts'
 import type { WindSeries } from '../engine/wind.ts'
 import type { Place } from './places.ts'
 
@@ -47,6 +48,12 @@ export const fetchArchive = async (p: Place, years: number, model: Model, signal
   const s = toSeries(await get<Archive>(archiveUrl(p, years, model), signal), p, model)
   if (!s.n) throw new Error('Nessun dato di vento per questo luogo e periodo.')
   return s
+}
+
+/** Ore del modello fra due istanti, per il confronto con una stazione. */
+export async function fetchModelHours(p: { lat: number; lon: number }, from: number, to: number, model: Model, signal?: AbortSignal): Promise<Sample[]> {
+  const { hourly: h } = await get<Archive>(`https://archive-api.open-meteo.com/v1/archive?latitude=${p.lat}&longitude=${p.lon}&start_date=${iso(new Date(from))}&end_date=${iso(new Date(to))}&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=ms&timezone=GMT&timeformat=unixtime${model === 'era5' ? '&models=era5' : ''}`, signal)
+  return h.time.flatMap((t, i) => { const v = h.wind_speed_10m[i]; return v === null || v === undefined ? [] : [{ at: t * 1000, v, dir: (h.wind_direction_10m[i] ?? NaN) % 360 }] })
 }
 
 export interface Found extends Place { detail: string }

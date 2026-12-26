@@ -29,24 +29,24 @@ export function guessColumns(header: string[]): Columns {
 
 const num = (s: string | undefined) => { const x = s?.trim().replace(',', '.'); return x ? Number(x) : NaN }
 /** Mese e ora da date ISO (2025-07-01T14:00) o italiane (01/07/2025 14:00). */
-export function parseTime(s: string): { month: number; hour: number; day: string } | null {
-  const iso = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T ]+(\d{1,2}))?/.exec(s), it = iso ? null : /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?:[T ,]+(\d{1,2}))?/.exec(s)
-  const x = iso ? [iso[1], iso[2], iso[3], iso[4]] : it ? [it[3], it[2], it[1], it[4]] : null
+export function parseTime(s: string): { month: number; hour: number; day: string; at: number } | null {
+  const iso = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T ]+(\d{1,2})(?::(\d{2}))?)?/.exec(s), it = iso ? null : /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?:[T ,]+(\d{1,2})(?::(\d{2}))?)?/.exec(s)
+  const x = iso ? [iso[1], iso[2], iso[3], iso[4], iso[5]] : it ? [it[3], it[2], it[1], it[4], it[5]] : null
   if (!x) return null
-  const [y, m, d, h] = x
+  const [y, m, d, h, min] = x
   if (+m < 1 || +m > 12 || +d < 1 || +d > 31 || +(h ?? 0) > 24) return null
-  return { month: +m, hour: +(h ?? 0) % 24, day: `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}` }
+  return { month: +m, hour: +(h ?? 0) % 24, day: `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`, at: Date.UTC(+y, +m - 1, +d, +(h ?? 0), +(min ?? 0)) }
 }
 
 export function seriesFromCsv(t: Table, c: Columns, unit: Unit, name: string, lat: number, lon: number): { series: WindSeries; skipped: number } {
-  const month: number[] = [], hour: number[] = [], dir: number[] = [], v: number[] = []
+  const month: number[] = [], hour: number[] = [], dir: number[] = [], v: number[] = [], at: number[] = []
   let skipped = 0, from = '9', to = ''
   for (const r of t.rows) {
     const when = parseTime(`${r[c.time] ?? ''}${c.time2 !== null ? ` ${r[c.time2] ?? ''}` : ''}`), speed = num(r[c.speed]) / UNITS[unit], d = num(r[c.dir])
     if (!when || !(speed >= 0 && speed < 110)) { skipped++; continue }
-    month.push(when.month); hour.push(when.hour); v.push(speed); dir.push(d >= 0 && d <= 360 ? d % 360 : NaN)
+    at.push(when.at); month.push(when.month); hour.push(when.hour); v.push(speed); dir.push(d >= 0 && d <= 360 ? d % 360 : NaN)
     if (when.day < from) from = when.day
     if (when.day > to) to = when.day
   }
-  return { skipped, series: { name, lat, lon, elevation: null, source: 'file CSV', from: from === '9' ? '' : from, to, n: v.length, month: Uint8Array.from(month), hour: Uint8Array.from(hour), dir: Float32Array.from(dir), v10: Float32Array.from(v), v100: null, clock: 'file' } }
+  return { skipped, series: { name, lat, lon, elevation: null, source: 'file CSV', from: from === '9' ? '' : from, to, n: v.length, month: Uint8Array.from(month), hour: Uint8Array.from(hour), dir: Float32Array.from(dir), v10: Float32Array.from(v), v100: null, at: Float64Array.from(at), clock: 'file' } }
 }
