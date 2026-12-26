@@ -1,13 +1,16 @@
-import { Suspense, lazy, useState } from 'react'
+import { Suspense, lazy, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Compass from '../components/Compass'
 import Horizon from '../components/Horizon'
-import PlacePicker from '../components/PlacePicker'
+import WindNow from '../components/WindNow'
 import { useWind } from '../components/WindData'
 import { useDirection, type Direction } from '../components/useDirection'
+import { useForecast } from '../components/useForecast'
+import { nearestHour } from '../data/openmeteo'
 import { ROSE } from '../data/winds'
 import { declinationAt } from '../engine/magnetic.ts'
 import { ABBR, degreesOf, formatDegrees, sectorOf, towards, wholeDegrees } from '../engine/rose.ts'
+import { CALM } from '../engine/wind.ts'
 import { load, save } from '../storage'
 
 const Rose3D = lazy(() => import('../components/Rose3D'))
@@ -26,11 +29,14 @@ function note(d: Direction): string {
 }
 
 export default function RosePage() {
-  const { place, setPlace } = useWind()
+  const { place } = useWind(), f = useForecast(), [ahead, setAhead] = useState(0)
   const [selected, setSelected] = useState<number | null>(null)
   const [view, setView] = useState<View>(() => load('vista', 'auto' as View))
   const declination = declinationAt(place.lat, place.lon)
   const d = useDirection(declination)
+
+  const start = f.hours ? nearestHour(f.hours, f.now) : 0, at = Math.min(ahead, Math.max(0, (f.hours?.length ?? 1) - 1 - start)), hour = f.hours?.[start + at]
+  const air = useMemo(() => (hour && hour.v >= CALM ? { dir: hour.dir, v: hour.v } : null), [hour?.dir, hour?.v]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const facing = sectorOf(d.heading), sector = selected ?? facing, wind = ROSE[sector], from = degreesOf(sector)
   const sensing = d.sensors === 'attivi'
@@ -46,9 +52,9 @@ export default function RosePage() {
           <p className="text-secondary mb-0">Da qui soffia {ROSE[facing].name}</p>
         </div>
         {view === '3d'
-          ? <Suspense fallback={<div className="rose3d loading">Preparo la vista 3D...</div>}><Rose3D heading={d.heading} basis={sensing ? d.basis : null} selected={sector} onSelect={toggle} onRotate={d.rotate} /></Suspense>
-          : showHorizon ? <Horizon basis={d.basis} selected={sector} onSelect={toggle} onRotate={d.rotate} />
-          : <Compass heading={d.heading} selected={sector} onSelect={toggle} onRotate={d.rotate} />}
+          ? <Suspense fallback={<div className="rose3d loading">Preparo la vista 3D...</div>}><Rose3D heading={d.heading} basis={sensing ? d.basis : null} selected={sector} onSelect={toggle} onRotate={d.rotate} wind={hour ? air ?? 'calma' : null} /></Suspense>
+          : showHorizon ? <Horizon wind={air} basis={d.basis} selected={sector} onSelect={toggle} onRotate={d.rotate} />
+          : <Compass wind={air} heading={d.heading} selected={sector} onSelect={toggle} onRotate={d.rotate} />}
         <div className="card-body pt-2">
           <div className="d-flex flex-wrap gap-2 align-items-center">
             {sensing || d.sensors === 'attesa'
@@ -68,6 +74,7 @@ export default function RosePage() {
       </section>
 
       <div className="rose-side">
+        <WindNow f={f} at={at} start={start} onAt={setAhead} onLook={sensing ? null : (deg) => d.lookAt(deg)} />
         <section className="card" aria-live={selected === null ? 'off' : 'polite'}>
           <div className="card-body">
             <p className="text-secondary mb-1">{selected === null ? 'Davanti a te' : 'Vento scelto'}</p>
@@ -84,8 +91,7 @@ export default function RosePage() {
         <section className="card">
           <div className="card-body">
             <h2 className="card-title">Nord vero e nord magnetico</h2>
-            <PlacePicker place={place} onPlace={setPlace} />
-            <p className="mt-3 mb-0">Qui la bussola punta {formatDegrees(Math.abs(declination))} a {declination >= 0 ? 'est' : 'ovest'} del nord geografico. L'app ne tiene già conto. <Link to="/studio/direzioni">Come funziona</Link></p>
+            <p className="mb-0">{place.name}: qui la bussola punta {formatDegrees(Math.abs(declination))} a {declination >= 0 ? 'est' : 'ovest'} del nord geografico. L'app ne tiene già conto. <Link to="/studio/direzioni">Come funziona</Link></p>
           </div>
         </section>
         <p className="text-secondary mb-0">Per orientarsi, non per navigare: la bussola di un telefono può sbagliare di 10-20 gradi.</p>

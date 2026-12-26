@@ -12,6 +12,7 @@ Per orientarsi con la rosa dei venti e studiare il vento: dal nome delle direzio
 - **Nord geografico**, non magnetico: la declinazione è calcolata con il World Magnetic Model 2025.
 - **Schede dei venti** con origine del nome, carattere, stagione, zone e fonti. Comprende Bora e Föhn.
 - **Vista 3D** della rosa classica e di quella statistica: con il telefono lo schermo diventa una finestra sulla rosa.
+- **Vento adesso**: direzione, velocità e raffiche previste sulla rosa, ora per ora, con i tuoi luoghi preferiti.
 - **Dati**: rosa statistica di qualunque luogo con fino a dieci anni di vento orario, oppure con il CSV di una stazione. Esporta PNG e CSV.
 - **Strumenti**: energia eolica, ventilazione naturale, zone sottovento, frangivento, trattamenti agricoli, vela, piste di volo, spot. Ognuno dichiara formula, ipotesi, limiti e fonti.
 - **Studio** a livello universitario: nove capitoli con derivazioni, laboratori, esercizi svolti e quiz.

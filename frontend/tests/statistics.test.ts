@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { archiveUrl, periodOf, toSeries } from '../src/data/openmeteo.ts'
+import { archiveUrl, forecastUrl, nearestHour, periodOf, toHours, toSeries } from '../src/data/openmeteo.ts'
+import { MAX_FAVORITES, PLACES, withFavorite, withoutFavorite } from '../src/data/places.ts'
+import { BEAUFORT, beaufort } from '../src/engine/beaufort.ts'
 import { guessColumns, parseCsv, parseTime, seriesFromCsv } from '../src/engine/csv.ts'
 import { sectorOf } from '../src/engine/rose.ts'
 import { SPRAY, airDensity, apparentWind, atHeight, bearingTo, destination, downwind, foehn, geostrophic, logProfile, orientations, pointOfSail, runwayWind, sailing, spotOk, sprayHour, usability, ventilation, windEnergy, windbreak } from '../src/engine/tools.ts'
@@ -62,4 +64,19 @@ test('CSV: separatori, virgola decimale, date italiane, righe sbagliate', () => 
   const t = parseCsv('Data;Ora;Direzione vento;Velocità vento\n01/07/2025;14:00;225;3,6\n02/07/2025;15:00;999;7,2\nerrata;;;\n'), c = guessColumns(t.header); assert.deepEqual(c, { time: 0, time2: 1, dir: 2, speed: 3 })
   const { series: s, skipped } = seriesFromCsv(t, c, 'km/h', 'x', 45, 10); assert.equal(skipped, 1); assert.equal(s.n, 2); near(s.v10[0], 1, 1e-6); assert.equal(s.hour[0], 14); assert.equal(s.month[0], 7); assert.ok(Number.isNaN(s.dir[1])); assert.equal(s.from, '2025-07-01')
   assert.deepEqual(parseTime('2025-12-31T23:00'), { month: 12, hour: 23, day: '2025-12-31' }); assert.equal(parseTime('ciao'), null); assert.equal(parseCsv('aa,bb\n"1,5",2').rows[0][0], '1,5')
+})
+test('previsione: ora locale del luogo anche se il dispositivo sta in un altro fuso', () => {
+  // Tokyo: le 00:00 locali del 27 sono le 15:00 UTC del 26
+  const t = Date.UTC(2026, 11, 26, 15) / 1000, one = [1, 1, 1], h = toHours({ utc_offset_seconds: 32400, hourly: { time: [t, t + 3600, t + 7200], wind_speed_10m: [2, null, 4], wind_gusts_10m: [null, 1, 6], wind_direction_10m: [10, 20, 30], temperature_2m: one, relative_humidity_2m: one, precipitation: [null, 0, 0] } })
+  assert.equal(h.length, 2); assert.equal(h[0].time, '2026-12-27T00:00'); assert.equal(h[0].at, t * 1000); assert.equal(h[0].gust, null); assert.equal(h[0].rain, 0)
+  assert.equal(nearestHour(h, (t + 3500) * 1000), 0); assert.equal(nearestHour(h, (t + 3700) * 1000), 1); assert.match(forecastUrl(PLACES[0]), /timeformat=unixtime/)
+})
+test('scala Beaufort: ogni estremo della tabella nel suo grado', () => {
+  const low = [0, 0.3, 1.6, 3.4, 5.5, 8, 10.8, 13.9, 17.2, 20.8, 24.5, 28.5, 32.7], high = [0.2, 1.5, 3.3, 5.4, 7.9, 10.7, 13.8, 17.1, 20.7, 24.4, 28.4, 32.6, 60]
+  assert.equal(BEAUFORT.length, 13); low.forEach((v, i) => { assert.equal(beaufort(v).force, i); assert.equal(beaufort(high[i]).force, i) })
+})
+test('preferiti: aggiunta, nuovo nome, doppioni, limite', () => {
+  const casa = { ...PLACES[0], name: ' Casa ' }, one = withFavorite([], casa); assert.deepEqual(one.map((p) => p.name), ['Casa'])
+  assert.deepEqual(withFavorite(one, { ...casa, name: 'Ufficio' }).map((p) => p.name), ['Ufficio']); assert.equal(withFavorite(one, { ...casa, name: '  ' }), one); assert.equal(withoutFavorite(one, PLACES[0]).length, 0)
+  let many = one; for (let i = 0; i < 30; i++) many = withFavorite(many, { name: `p${i}`, lat: i, lon: 0 }); assert.equal(many.length, MAX_FAVORITES)
 })

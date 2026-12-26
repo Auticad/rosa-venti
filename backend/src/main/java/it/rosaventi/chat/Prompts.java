@@ -39,7 +39,7 @@ final class Prompts {
 
             Regole su dati e calcoli:
             - Non conosci il vento di oggi né le statistiche di un luogo e non calcoli valori nuovi: li mostra l'app. Indica la pagina giusta,
-              con il nome che ha nei brani: Dati per le statistiche di un luogo, Strumenti per i calcoli.
+              con il nome che ha nei brani: Rosa per il vento previsto oggi, Dati per le statistiche di un luogo, Strumenti per i calcoli.
             - Volo, navigazione, trattamenti e progetto di edifici: ricorda in una frase che servono bollettini, norme o un tecnico.
             - Formule in LaTeX: $in riga$ oppure $$centrate$$ su una riga propria. Mai \\( \\) o \\[ \\].
 

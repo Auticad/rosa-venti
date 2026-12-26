@@ -26,10 +26,10 @@ const Card = memo(function Card() {
   )
 })
 
-interface Props { heading: number; selected: number; onSelect: (sector: number) => void; onRotate: (deg: number) => void }
+interface Props { /** Vento previsto: provenienza in gradi. */ wind?: { dir: number } | null; heading: number; selected: number; onSelect: (sector: number) => void; onRotate: (deg: number) => void }
 
 /** Rosa classica: il nord disegnato punta al nord vero, in alto c'e' la direzione in cui guardi. */
-export default function Compass({ heading, selected, onSelect, onRotate }: Props) {
+export default function Compass({ wind, heading, selected, onSelect, onRotate }: Props) {
   const svg = useRef<SVGSVGElement>(null)
   const drag = useRef<{ id: number; angle: number; moved: number } | null>(null)
 
@@ -61,6 +61,7 @@ export default function Compass({ heading, selected, onSelect, onRotate }: Props
         <path d={`M0 0L${p(from - SECTOR / 2, RING)}A${RING} ${RING} 0 0 1 ${p(from + SECTOR / 2, RING)}Z`} className="picked" />
         <Card />
         {/* il vento scelto entra dal suo settore ed esce dalla parte opposta */}
+        {wind && <g transform={`rotate(${wind.dir})`} className="now-wind" aria-hidden="true"><path d="M0-118L-13-150L-5-150V-186H5V-150L13-150Z" /></g>}
         <g transform={`rotate(${from})`}>{['halo', 'flow'].map((c) => <path key={c} className={c} d="M0-146V-92m-10-14 10 14 10-14M0 92V146m-10-14 10 14 10-14" />)}</g>
       </g>
       {ROSE.map((w, i) => {

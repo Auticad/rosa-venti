@@ -9,6 +9,8 @@ import { load, save } from '../storage'
 export interface Choice { years: number; model: Model }
 interface Data {
   place: Place; setPlace: (p: Place) => void
+  /** Luoghi preferiti: stanno solo su questo dispositivo. */
+  favorites: Place[]; setFavorites: (l: Place[]) => void
   choice: Choice; setChoice: (c: Choice) => void
   /** Serie del luogo scelto oppure del CSV caricato. */
   series: WindSeries | null; loading: boolean; error: string | null
@@ -37,6 +39,7 @@ export async function loadSeries(p: Place, c: Choice, signal?: AbortSignal): Pro
 
 export function WindProvider({ children }: { children: ReactNode }) {
   const [place, setPlaceState] = useState<Place>(() => load('luogo', PLACES[0])), [choice, setChoiceState] = useState<Choice>(() => load('dati', { years: 5, model: 'migliore' as Model }))
+  const [favorites, setFavoritesState] = useState<Place[]>(() => load('preferiti', []))
   const [online, setOnline] = useState<WindSeries | null>(null), [csv, setCsv] = useState<WindSeries | null>(null), [loading, setLoading] = useState(false), [error, setError] = useState<string | null>(null)
   const [wanted, setWanted] = useState(false), [turn, setTurn] = useState(0), last = useRef('')
 
@@ -53,9 +56,10 @@ export function WindProvider({ children }: { children: ReactNode }) {
 
   const need = useCallback(() => setWanted(true), [])
   const value = useMemo<Data>(() => ({
-    place, choice, csv, setCsv, loading: loading && !csv, error: csv ? null : error, series: csv ?? online, need, retry: () => setTurn((t) => t + 1),
+    place, favorites, choice, csv, setFavorites: (l) => { setFavoritesState(l); save('preferiti', l) },
+    setCsv, loading: loading && !csv, error: csv ? null : error, series: csv ?? online, need, retry: () => setTurn((t) => t + 1),
     setPlace: (p) => { setPlaceState(p); setCsv(null); save('luogo', p) }, setChoice: (c) => { setChoiceState(c); save('dati', c) },
-  }), [place, choice, csv, online, loading, error, need])
+  }), [place, favorites, choice, csv, online, loading, error, need])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
 export const useWind = () => useContext(Ctx)!

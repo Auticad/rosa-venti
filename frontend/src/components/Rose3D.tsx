@@ -16,6 +16,8 @@ interface Props {
   onRotate: (deg: number) => void
   /** Con una rosa statistica le punte lasciano il posto a colonne alte quanto la frequenza. */
   rose?: Rose | null
+  /** Vento previsto: le scie partono da li' e corrono con la sua velocita'. Senza, seguono il settore scelto. */
+  wind?: { dir: number; v: number } | 'calma' | null
 }
 
 const DISC = 5
@@ -69,10 +71,10 @@ function build(canvas: HTMLCanvasElement) {
   // settore scelto e fili d'aria che lo attraversano, dalla provenienza alla parte opposta
   const chosen = new THREE.Group(); scene.add(chosen)
   const patch = new THREE.Mesh(new THREE.ShapeGeometry(wedge(-SECTOR / 2, SECTOR / 2, 0, DISC - 0.08), 24), new THREE.MeshBasicMaterial({ color: '#ffb27a', transparent: true, opacity: 0.6, depthWrite: false })); patch.rotation.x = -Math.PI / 2; patch.position.y = 0.006; chosen.add(patch)
-  const COUNT = 60, air = new THREE.InstancedMesh(new THREE.BoxGeometry(0.035, 0.035, 1), new THREE.MeshBasicMaterial({ color: '#d2581c', transparent: true, opacity: 0.75 }), COUNT); chosen.add(air)
+  const COUNT = 60, air = new THREE.InstancedMesh(new THREE.BoxGeometry(0.035, 0.035, 1), new THREE.MeshBasicMaterial({ color: '#d2581c', transparent: true, opacity: 0.75 }), COUNT), stream = new THREE.Group(); stream.add(air); scene.add(stream)
   const seeds = Array.from({ length: COUNT }, (_, i) => ({ x: ((i * 0.618) % 1 - 0.5) * 5.4, y: 0.95 + ((i * 0.377) % 1) * 0.9, t: (i * 0.731) % 1, s: 0.75 + ((i * 0.529) % 1) * 0.5 }))
 
-  let bars: THREE.Group | null = null
+  let bars: THREE.Group | null = null, phase = 0, last = 0, rate = 0.16
   const setRose = (r: Rose | null) => {
     if (bars) { scene.remove(bars); free(bars); bars = null }
     star.visible = !r
@@ -94,9 +96,17 @@ function build(canvas: HTMLCanvasElement) {
   return {
     renderer, camera, scene, setRose,
     choose(sector: number | null) { chosen.visible = sector !== null; if (sector !== null) chosen.rotation.y = -degreesOf(sector) * RAD },
+    /** Vento reale in azzurro, altrimenti arancione dal settore scelto. La velocita' delle scie e' proporzionale, fra due estremi leggibili. */
+    blow(w: Props['wind'], sector: number | null) {
+      const real = w && w !== 'calma' ? w : null, dir = real ? real.dir : sector === null ? null : degreesOf(sector)
+      stream.visible = w !== 'calma' && dir !== null
+      if (dir !== null) stream.rotation.y = -dir * RAD
+      rate = real ? Math.min(0.6, Math.max(0.05, real.v * 0.04)) : 0.16; air.material.color.set(real ? '#0b7285' : '#d2581c')
+    },
     /** Il filo parte a nord del gruppo ruotato (z negativo) e va verso sud. */
     flow(time: number, high: boolean) {
-      seeds.forEach((s, i) => { const t = (s.t + time * 0.16 * s.s) % 1, z = -6.4 + t * 12.8, fade = Math.sin(Math.PI * t); m4.compose(new THREE.Vector3(s.x, s.y + (high ? 2.4 : 0), z), q0, one.set(1, 1, 0.15 + 0.85 * fade * s.s)); air.setMatrixAt(i, m4) })
+      phase += Math.min(0.1, Math.max(0, time - last)) * rate; last = time   // somma dei passi: cambiando velocita' le scie non saltano
+      seeds.forEach((s, i) => { const t = (s.t + phase * s.s) % 1, z = -6.4 + t * 12.8, fade = Math.sin(Math.PI * t); m4.compose(new THREE.Vector3(s.x, s.y + (high ? 2.4 : 0), z), q0, one.set(1, 1, 0.15 + 0.85 * fade * s.s)); air.setMatrixAt(i, m4) })
       air.instanceMatrix.needsUpdate = true
     },
     aim(b: Basis) {
@@ -108,7 +118,7 @@ function build(canvas: HTMLCanvasElement) {
 }
 
 /** Rosa in tre dimensioni. Con i sensori il telefono e' una finestra: inclinalo e giraci attorno. */
-export default function Rose3D({ heading, basis, selected, onSelect, onRotate, rose }: Props) {
+export default function Rose3D({ heading, basis, selected, onSelect, onRotate, rose, wind = null }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null), stage = useRef<ReturnType<typeof build> | null>(null), [failed, setFailed] = useState(false)
   const tilt = useRef(48), live = useRef({ heading, basis }), drag = useRef<{ id: number; x: number; y: number; moved: number } | null>(null)
   live.current = { heading, basis }
@@ -137,7 +147,7 @@ export default function Rose3D({ heading, basis, selected, onSelect, onRotate, r
     return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); s.dispose(); stage.current = null }
   }, [])
   useEffect(() => { stage.current?.setRose(rose ?? null) }, [rose])
-  useEffect(() => { stage.current?.choose(selected) }, [selected])
+  useEffect(() => { stage.current?.choose(selected); stage.current?.blow(wind, selected) }, [selected, wind])
 
   const down = (e: PointerEvent) => { if (drag.current) return; canvas.current!.setPointerCapture(e.pointerId); drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0 } }
   const move = (e: PointerEvent) => {

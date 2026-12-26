@@ -56,14 +56,23 @@ export async function searchPlaces(q: string, signal?: AbortSignal): Promise<Fou
   return (r.results ?? []).map((x) => ({ name: x.name, lat: +x.latitude.toFixed(3), lon: +x.longitude.toFixed(3), detail: [x.admin1, x.country].filter(Boolean).join(', ') }))
 }
 
-export interface ForecastHour { time: string; v: number; gust: number | null; dir: number; t: number; rh: number; rain: number }
-export async function fetchForecast(p: Place, signal?: AbortSignal): Promise<ForecastHour[]> {
-  type N = (number | null)[]
-  const r = await get<{ hourly: { time: string[]; wind_speed_10m: N; wind_gusts_10m: N; wind_direction_10m: N; temperature_2m: N; relative_humidity_2m: N; precipitation: N } }>(
-    `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m,relative_humidity_2m,precipitation&wind_speed_unit=ms&timezone=auto&forecast_days=3`, signal)
+/** `at` = istante in millisecondi, `time` = ora locale del luogo (AAAA-MM-GGThh:mm). */
+export interface ForecastHour { at: number; time: string; v: number; gust: number | null; dir: number; t: number; rh: number; rain: number }
+type N = (number | null)[]
+export interface Forecast { utc_offset_seconds: number; hourly: { time: number[]; wind_speed_10m: N; wind_gusts_10m: N; wind_direction_10m: N; temperature_2m: N; relative_humidity_2m: N; precipitation: N } }
+export const forecastUrl = (p: Place) => `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m,relative_humidity_2m,precipitation&wind_speed_unit=ms&timezone=auto&timeformat=unixtime&forecast_days=3`
+/** Gli istanti sono UTC: con lo scarto del luogo si ottiene la sua ora, anche se il dispositivo sta in un altro fuso. */
+export function toHours(r: Forecast): ForecastHour[] {
   const h = r.hourly
-  return h.time.flatMap((time, i) => {
+  return h.time.flatMap((sec, i) => {
     const v = h.wind_speed_10m[i], dir = h.wind_direction_10m[i], t = h.temperature_2m[i], rh = h.relative_humidity_2m[i]
-    return v === null || dir === null || t === null || rh === null ? [] : [{ time, v, dir, t, rh, gust: h.wind_gusts_10m[i], rain: h.precipitation[i] ?? 0 }]
+    return v === null || dir === null || t === null || rh === null ? [] : [{ at: sec * 1000, time: new Date((sec + r.utc_offset_seconds) * 1000).toISOString().slice(0, 16), v, dir, t, rh, gust: h.wind_gusts_10m[i], rain: h.precipitation[i] ?? 0 }]
   })
+}
+/** Posizione dell'ora piu' vicina a un istante. */
+export const nearestHour = (hours: ForecastHour[], now: number) => hours.reduce((best, h, i) => (Math.abs(h.at - now) < Math.abs(hours[best].at - now) ? i : best), 0)
+export async function fetchForecast(p: Place, signal?: AbortSignal): Promise<ForecastHour[]> {
+  const hours = toHours(await get<Forecast>(forecastUrl(p), signal))
+  if (!hours.length) throw new Error('Nessuna previsione per questo luogo.')
+  return hours
 }

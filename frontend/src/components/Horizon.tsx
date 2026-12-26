@@ -3,13 +3,14 @@ import { ROSE } from '../data/winds'
 import { azimuthOf, dirOf, horizon, project, unproject, type Basis } from '../engine/aim.ts'
 import { RAD, type Vec3 } from '../engine/math.ts'
 import { ABBR, degreesOf, sectorOf } from '../engine/rose.ts'
+import { fmt } from '../engine/wind.ts'
 
 const FOV = 72   // apertura verticale in gradi
 
-interface Props { basis: Basis; selected: number; onSelect: (sector: number) => void; onRotate: (deg: number, alt: number) => void }
+interface Props { /** Vento previsto: provenienza e velocita'. */ wind?: { dir: number; v: number } | null; basis: Basis; selected: number; onSelect: (sector: number) => void; onRotate: (deg: number, alt: number) => void }
 
 /** L'orizzonte nella direzione in cui guarda il telefono, con i venti sul punto da cui soffiano. */
-export default function Horizon({ basis, selected, onSelect, onRotate }: Props) {
+export default function Horizon({ wind, basis, selected, onSelect, onRotate }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null), size = useRef({ w: 0, h: 0 }), draw = useRef(() => {})
   const drag = useRef<{ id: number; x: number; y: number; moved: number } | null>(null)
 
@@ -43,6 +44,12 @@ export default function Horizon({ basis, selected, onSelect, onRotate }: Props) 
         for (const drop of [5, 10, 15]) { const q = on(dirOf(-drop, az)); if (!q) continue; const s = 5 + drop * 0.7; g.strokeStyle = color; g.lineWidth = 2.5; g.beginPath(); g.moveTo(q[0] - s, q[1] - s * 0.6); g.lineTo(...q); g.lineTo(q[0] + s, q[1] - s * 0.6); g.stroke() }
       }
     })
+    const foot = wind && on(dirOf(0, wind.dir)), tip = wind && on(dirOf(-7, wind.dir))
+    if (foot && tip) {   // vento previsto: freccia sotto l'orizzonte, verso chi guarda
+      g.fillStyle = g.strokeStyle = '#0b7285'; g.lineWidth = 5; g.beginPath(); g.moveTo(...foot); g.lineTo(tip[0], tip[1] - 10); g.stroke()
+      g.beginPath(); g.moveTo(tip[0] - 11, tip[1] - 12); g.lineTo(...tip); g.lineTo(tip[0] + 11, tip[1] - 12); g.fill()
+      g.font = '600 16px Inter, system-ui, sans-serif'; g.lineWidth = 4; g.strokeStyle = '#fff'; const t = `${fmt(wind.v)} m/s`; g.strokeText(t, tip[0], tip[1] + 18); g.fillText(t, tip[0], tip[1] + 18)
+    }
     g.strokeStyle = 'rgba(24,36,51,.75)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X - 14, Y); g.lineTo(X - 4, Y); g.moveTo(X + 4, Y); g.lineTo(X + 14, Y); g.moveTo(X, Y - 14); g.lineTo(X, Y - 4); g.moveTo(X, Y + 4); g.lineTo(X, Y + 14); g.stroke()
   }
   useEffect(() => { draw.current() })

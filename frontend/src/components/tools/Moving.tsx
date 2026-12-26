@@ -7,7 +7,8 @@ import { UNITS, fmt, pct, select, type Filter, type WindSeries } from '../../eng
 import FilterBar from '../FilterBar'
 import { Bars } from '../charts'
 import { Direction, Facts, Num, Pick } from '../ui'
-import { useForecast, when } from './Farm'
+import { useForecast } from '../useForecast'
+import { when } from './Farm'
 
 export function Sailing({ s: all }: { s: WindSeries }) {
   const [filter, setFilter] = useState<Filter>({ months: [6, 7, 8], hours: [9, 18] }), [course, setCourse] = useState(90), [from, setFrom] = useState(315), [tws, setTws] = useState(12), [boat, setBoat] = useState(5)

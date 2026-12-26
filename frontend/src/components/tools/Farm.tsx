@@ -1,13 +1,12 @@
-import { useEffect, useMemo, useState } from 'react'
-import { fetchForecast, type ForecastHour } from '../../data/openmeteo'
+import { useMemo, useState } from 'react'
 import { ABBR, sectorOf } from '../../engine/rose.ts'
 import { SPRAY, sprayHour, windbreak, type SprayLimits, type Verdict } from '../../engine/tools.ts'
 import { ALL, fmt, pct, select, type Filter, type WindSeries } from '../../engine/wind.ts'
 import FilterBar from '../FilterBar'
 import PlacePicker from '../PlacePicker'
-import { useWind } from '../WindData'
 import { Bars } from '../charts'
 import { Direction, Facts, Num } from '../ui'
+import { useForecast } from '../useForecast'
 
 export function Windbreak({ s: all }: { s: WindSeries }) {
   const [filter, setFilter] = useState<Filter>(ALL), [min, setMin] = useState(5), [height, setHeight] = useState(8), [depth, setDepth] = useState(200)
@@ -23,18 +22,6 @@ export function Windbreak({ s: all }: { s: WindSeries }) {
 }
 
 export const when = (t: string) => new Date(t).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })
-/** Previsione di tre giorni per il luogo scelto, dall'ora attuale in poi. */
-export function useForecast() {
-  const { place, setPlace } = useWind(), [hours, setHours] = useState<ForecastHour[] | null>(null), [error, setError] = useState(''), [turn, setTurn] = useState(0)
-  useEffect(() => {
-    const stop = new AbortController()
-    setHours(null); setError('')
-    fetchForecast(place, stop.signal).then(setHours).catch((e: Error) => { if (e.name !== 'AbortError') setError(e.message) })
-    return () => stop.abort()
-  }, [place, turn])
-  return { place, setPlace, error, retry: () => setTurn((t) => t + 1), hours: hours?.filter((h) => new Date(h.time).getTime() >= Date.now() - 36e5) ?? null }
-}
-
 const TONE: Record<Verdict, string> = { adatta: 'bg-green-lt', 'con cautela': 'bg-yellow-lt', 'da evitare': 'bg-red-lt' }
 export function Spray() {
   const f = useForecast(), [l, setL] = useState<SprayLimits>(SPRAY), [guard, setGuard] = useState(false), [side, setSide] = useState(90), set = (p: Partial<SprayLimits>) => setL({ ...l, ...p })

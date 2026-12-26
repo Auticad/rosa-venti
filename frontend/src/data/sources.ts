@@ -10,6 +10,7 @@ export const REFS = {
   betz: ['Instituto Superior Técnico, Lisbona: energia eolica e limite di Betz (PDF)', 'https://fenix.tecnico.ulisboa.pt/downloadFile/1126518382254257/RER_Wind_V0.pdf'],
   wmo: ['OMM, Guida n. 8, cap. 5: misura del vento al suolo (PDF)', 'https://old.wmo.int/extranet/pages/prog/www/IMOP/publications/CIMO-Guide/Prelim_2018_ed/8_I_5_en_MR_tc.pdf'],
   wmoAero: ['OMM, osservazioni aeronautiche: la soglia di calma (PDF)', 'https://old.wmo.int/extranet/pages/prog/www/ISS/Meetings/IPET-CM_Marrakech2019/Documents/Annex%203_20ed_corr_01_en.pdf'],
+  beaufort: ['MeteoSvizzera, scala Beaufort (PDF)', 'https://www.meteosvizzera.admin.ch/dam/jcr:08425f94-9261-4332-bee7-56ef54fe94a8/Beaufort_Tabelle_IT_gam.pdf'],
   openmeteo: ['Open-Meteo, archivio storico (dati CC BY 4.0)', 'https://open-meteo.com/en/docs/historical-weather-api'],
   noaa: ['NOAA, World Magnetic Model', 'https://www.ncei.noaa.gov/products/world-magnetic-model'],
   wbdg: ['Whole Building Design Guide, ventilazione naturale', 'https://www.wbdg.org/node/291'],

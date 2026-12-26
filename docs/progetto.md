@@ -72,14 +72,16 @@ Ogni fase comprende test e guida HTML in `docs/` e parte dopo il via di Pietro.
 |---|---|---|---|
 | F0 | Struttura, Docker, Tabler, navigazione, avvio dal Desktop, predisposizione di Pages | l'app si apre sul PC e, dopo il push, sull'iPhone | sviluppata, pubblicata |
 | F1 | Rosa classica: 16 direzioni, schede al tocco, bussola in piano, orizzonte, declinazione, correzione a mano, trascinamento su PC | sull'iPhone le 8 direzioni principali sono corrette, entro l'errore della bussola | confermata da Pietro sul telefono |
-| F2 | Dati e rosa statistica: Open-Meteo, CSV, periodo, stagione, ora, classi di velocità, calme | le frequenze sommano a 100% e coincidono con il calcolo in Python | sviluppata, da provare |
-| F3 | Edifici ed energia: ventilazione naturale, distribuzione di Weibull, profilo del vento con la quota, energia di una turbina | i risultati coincidono con casi noti | sviluppata, da provare |
-| F4 | Ambiente e agricoltura: settore sottovento sulla mappa, barriere frangivento, finestre con minor rischio di deriva | ogni soglia ha fonte e limite dichiarato | sviluppata, da provare |
-| F5 | Nautica, aviazione, sport: andature, vento al traverso, direzioni adatte a uno spot | il vento al traverso coincide con la formula esatta | sviluppata, da provare |
-| F6 | Didattica universitaria: statistica circolare, lettura dei grafici polari, gradiente di pressione e vento geostrofico, brezze e orografia, confronto fra città, progetti su energia e inquinamento | ogni modulo ha derivazione, fonti ed esercizi svolti | sviluppata, da provare |
-| F7 | Ricerca e chat: citazione del brano, rifiuto dei temi estranei, voce, tetti; sul telefono risposte dai testi | la fonte giusta è fra le prime 5 nell'85% delle prove | sviluppata, da provare |
-| F8 | Quiz, esportazione CSV e PNG, uso offline | ogni risposta ha spiegazione e fonte | sviluppata, da provare |
-| F9 | Verifica finale, README, testi per About e topics | test superati e prova di Pietro su PC e iPhone | sviluppata, da provare |
+| F2 | Dati e rosa statistica: Open-Meteo, CSV, periodo, stagione, ora, classi di velocità, calme | le frequenze sommano a 100% e coincidono con il calcolo in Python | confermata da Pietro |
+| F3 | Edifici ed energia: ventilazione naturale, distribuzione di Weibull, profilo del vento con la quota, energia di una turbina | i risultati coincidono con casi noti | confermata da Pietro |
+| F4 | Ambiente e agricoltura: settore sottovento sulla mappa, barriere frangivento, finestre con minor rischio di deriva | ogni soglia ha fonte e limite dichiarato | confermata da Pietro |
+| F5 | Nautica, aviazione, sport: andature, vento al traverso, direzioni adatte a uno spot | il vento al traverso coincide con la formula esatta | confermata da Pietro |
+| F6 | Didattica universitaria: statistica circolare, lettura dei grafici polari, gradiente di pressione e vento geostrofico, brezze e orografia, confronto fra città, progetti su energia e inquinamento | ogni modulo ha derivazione, fonti ed esercizi svolti | confermata da Pietro |
+| F7 | Ricerca e chat: citazione del brano, rifiuto dei temi estranei, voce, tetti; sul telefono risposte dai testi | la fonte giusta è fra le prime 5 nell'85% delle prove | confermata da Pietro |
+| F8 | Quiz, esportazione CSV e PNG, uso offline | ogni risposta ha spiegazione e fonte | confermata da Pietro |
+| F9 | Verifica finale, README, testi per About e topics | test superati e prova di Pietro su PC e iPhone | confermata da Pietro |
+| F10 | Vento previsto sulla rosa ora per ora, luoghi preferiti in tutti gli strumenti | la rosa mostra il vento dell'ora corrente e i preferiti compaiono ovunque | sviluppata, da provare |
+| F11 | Confronto fra modello e stazione: errore medio, scarto di direzione, due rose affiancate | funziona su almeno un mese di dati di una stazione vera | proposta |
 
 ## Verificato durante lo sviluppo
 
@@ -88,9 +90,8 @@ Ogni fase comprende test e guida HTML in `docs/` e parte dopo il via di Pietro.
 
 ## Da provare
 
-- Dati veri di Open-Meteo: qui le prove usano dati finti nella stessa forma.
-- 3D con i sensori dell'iPhone.
-- Immagini Docker della nuova versione e chat con le chiavi vere: controllo di tema e qualità delle risposte.
+- F10: previsione vera di Open-Meteo e scie 3D sull'iPhone.
+- F11, prima di iniziare: quali dati orari di vento sono scaricabili per la zona di Mantova.
 
 ## Rimandati a dopo F9
 
