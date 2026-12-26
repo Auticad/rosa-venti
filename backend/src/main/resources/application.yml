@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: rosa-venti
+  config:
+    # Segreti di Docker: ogni file in /run/secrets/ diventa una proprieta' (nome file = nome proprieta').
+    import: "optional:configtree:/run/secrets/"
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/rosaventi}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+app:
+  ai:
+    # chi rispondera' in chat (fase F7): anthropic fino all'8 gennaio 2027, poi openai. In F0 e F1 non parte nessuna chiamata.
+    chat-provider: ${CHAT_PROVIDER:anthropic}
+    anthropic-api-key: ${ANTHROPIC_API_KEY:}
+    openai-api-key: ${OPENAI_API_KEY:}

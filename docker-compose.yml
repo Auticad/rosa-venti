@@ -1,0 +1,80 @@
+# Rosa dei venti: tutto in Docker, uso locale.
+# Avvio consigliato su Windows: doppio clic su Rosa-Venti.bat
+# A mano:  .\scripts\init-secrets.ps1   (solo la prima volta)   poi   docker compose up -d --build
+# La porta e' pubblicata solo su 127.0.0.1: l'app non e' raggiungibile dalla rete locale.
+
+name: rosa-venti
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: rosaventi
+      POSTGRES_USER: rosaventi
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rosaventi -d rosaventi"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [backend]
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/rosaventi
+      DB_USER: rosaventi
+      CHAT_PROVIDER: ${CHAT_PROVIDER:-anthropic}
+      TZ: Europe/Rome
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=70
+    secrets:
+      # Spring li legge da /run/secrets: il nome del file e' il nome della proprieta'
+      - source: db_password
+        target: spring.datasource.password
+      - source: anthropic_api_key
+        target: app.ai.anthropic-api-key
+      - source: openai_api_key
+        target: app.ai.openai-api-key
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health/readiness"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 40s
+    networks: [backend, frontend]
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8097}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [frontend]
+
+networks:
+  backend:
+  frontend:
+
+volumes:
+  pgdata:
+
+secrets:
+  db_password:
+    file: ./secrets/db_password
+  anthropic_api_key:
+    file: ./secrets/anthropic_api_key
+  openai_api_key:
+    file: ./secrets/openai_api_key

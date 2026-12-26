@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F0: fondamenta e avvio · Rosa dei venti</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html, body { background: #fff; }
+body { margin: 0; color: #1c1c1c; font: 16px/1.62 "IBM Plex Sans", "Segoe UI", Arial, sans-serif; }
+.page { max-width: 860px; margin: 0 auto; padding: 40px 28px 72px; }
+.cover { border-bottom: 3px solid #e6a817; padding-bottom: 20px; margin-bottom: 24px; }
+.kicker, .meta { font-size: 13px; color: #5f5f5f; margin: 0; }
+h1 { font-size: 36px; line-height: 1.15; margin: 10px 0; color: #e6a817; }
+.subtitle { font-size: 18px; margin: 0 0 8px; }
+h2 { font-size: 25px; line-height: 1.25; color: #e6a817; margin: 46px 0 14px; }
+h3 { font-size: 18px; margin: 26px 0 8px; }
+p, ul, ol { margin: 0 0 14px; }
+li { margin: 4px 0; }
+a { color: #8a6200; }
+.summary, .toc { background: #fffdf0; border-left: 3px solid #e6a817; padding: 14px 20px; margin: 0 0 24px; }
+.summary p { margin: 0; }
+.toc ol { margin: 4px 0 0; padding-left: 22px; }
+.toc a { color: #1c1c1c; text-decoration: none; }
+code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: .88em; background: #f0ede8; color: #8b4513; padding: 1px 5px; border-radius: 3px; }
+.label { display: inline-block; background: #f5edd8; color: #5c4a14; font: 12px "IBM Plex Mono", Consolas, monospace; padding: 3px 10px; border-left: 3px solid #e6a817; }
+pre { margin: 0 0 18px; background: #fffdf0; border-left: 3px solid #e6a817; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+pre code { background: none; color: #000; padding: 0; font-size: inherit; }
+pre .k { color: #b8860b; font-weight: 600; }
+pre .s { color: #2e7d32; }
+pre .v { color: #6a1b9a; font-style: italic; }
+pre .c { color: #6a6a6a; font-style: italic; }
+pre .f { color: #1565c0; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14.5px; }
+thead th { background: #e6a817; color: #1c1c1c; text-align: left; padding: 8px 10px; }
+td { padding: 8px 10px; border-bottom: 1px solid #e7e2d6; vertical-align: top; }
+.warn { background: #fff8e1; border-left: 3px solid #e6a817; padding: 12px 16px; margin: 0 0 18px; }
+.ok { background: #e8f5e9; border-left: 3px solid #2e7d32; padding: 12px 16px; margin: 0 0 18px; }
+@media print {
+  @page { size: A4; margin: 14mm 0; }
+  body { font-size: 11pt; }
+  .page { max-width: none; padding: 0 12mm; }
+  pre { white-space: pre-wrap; }
+  pre, table, .warn, .ok, .summary, .toc { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="cover">
+<p class="kicker">Rosa dei venti</p>
+<h1>F0: fondamenta e avvio</h1>
+<p class="subtitle">Struttura, Docker, avvio dal Desktop, pubblicazione.</p>
+<p class="meta">26 dicembre 2026</p>
+</header>
+
+<div class="summary"><p><strong>In sintesi.</strong> Un doppio clic accende l'app in tre contenitori, raggiungibile solo dal tuo PC. La stessa interfaccia, senza backend, si pubblica su GitHub Pages: è la versione da usare sul telefono. Non parte nessuna chiamata a pagamento.</p></div>
+
+<nav class="toc"><strong>Indice</strong>
+<ol>
+<li><a href="#s1">Avviare sul PC</a></li>
+<li><a href="#s2">Pubblicare e aprire sull'iPhone</a></li>
+<li><a href="#s3">Come è fatta</a></li>
+<li><a href="#s4">Scelte</a></li>
+<li><a href="#s5">Che cosa è stato provato</a></li>
+<li><a href="#s6">Se qualcosa non va</a></li>
+</ol></nav>
+
+<h2 id="s1">1. Avviare sul PC</h2>
+<ol>
+<li>Fai doppio clic su <code>Crea icona sul Desktop.bat</code>, una volta sola.</li>
+<li>Apri l'icona «Rosa dei venti». Accende Docker se serve e apre l'app in una finestra propria. La prima volta servono alcuni minuti.</li>
+<li>Quando chiudi la finestra i contenitori si fermano.</li>
+</ol>
+<p>In alternativa <code>Rosa-Venti.bat</code> avvia tutto e apre <code>http://localhost:8097</code> nel browser.</p>
+<span class="label">PowerShell</span>
+<pre><code><span class="k">cd</span> C:\dev\rosa-venti
+.\scripts\init-secrets.ps1
+<span class="k">docker</span> compose up <span class="f">-d --build</span>   <span class="c"># accende</span>
+<span class="k">docker</span> compose stop            <span class="c"># spegne, i dati restano</span></code></pre>
+<div class="warn"><strong>Attenzione.</strong> <code>docker compose down -v</code> cancella anche il database.</div>
+<h2 id="s2">2. Pubblicare e aprire sull'iPhone</h2>
+<ol>
+<li>Su GitHub crea il repository pubblico <code>rosa-venti</code>, vuoto.</li>
+<li>In <em>Settings, Pages</em> scegli <em>GitHub Actions</em> come sorgente.</li>
+<li>Esegui i comandi qui sotto.</li>
+<li>Quando il flusso «Pages» è verde, apri <code>https://auticad.github.io/rosa-venti/</code> in Safari.</li>
+<li>Tocca Condividi, poi «Aggiungi alla schermata Home».</li>
+</ol>
+<span class="label">PowerShell</span>
+<pre><code><span class="k">cd</span> C:\dev\rosa-venti
+<span class="k">git</span> init <span class="f">-b</span> main
+<span class="k">git</span> add .
+<span class="k">git</span> status                       <span class="c"># secrets\ non deve comparire</span>
+<span class="k">git</span> commit <span class="f">-m</span> <span class="s">"F0 e F1: struttura e rosa classica"</span>
+<span class="k">git</span> remote add origin https://github.com/Auticad/rosa-venti.git
+<span class="k">git</span> push <span class="f">-u</span> origin main</code></pre>
+<p>Serve la versione pubblicata perché i sensori del telefono funzionano solo su indirizzi HTTPS.</p>
+<h2 id="s3">3. Come è fatta</h2>
+<pre><code>PC:        browser → frontend (nginx, porta 8097) → backend (Spring Boot) → postgres (pgvector)
+telefono:  GitHub Pages → stesso frontend, senza backend</code></pre>
+<table>
+<thead><tr><th>Parte</th><th>Compito</th></tr></thead>
+<tbody>
+<tr><td><code>frontend</code></td><td>Pagine React con Tabler e motore di calcolo in TypeScript.</td></tr>
+<tr><td><code>backend</code></td><td>Per ora solo lo stato di database e chiavi. Con F7 ospiterà ricerca e chat.</td></tr>
+<tr><td><code>postgres</code></td><td>PostgreSQL 17 con pgvector, dati nel volume <code>pgdata</code>.</td></tr>
+<tr><td><code>secrets\</code></td><td>Password del database e chiavi, create al primo avvio dalle variabili d'ambiente. Git le ignora.</td></tr>
+</tbody>
+</table>
+
+<h2 id="s4">4. Scelte</h2>
+<ul>
+<li><strong>Nessuna pagina di accesso.</strong> L'app è solo tua e la porta è aperta soltanto su <code>127.0.0.1</code>. nginx rifiuta ogni nome diverso da <code>localhost</code>. La protezione delle richieste a pagamento si aggiunge con la chat.</li>
+<li><strong>Three.js non è ancora installato.</strong> La rosa è un disegno vettoriale, più nitido e leggero. Si aggiunge quando serve una vista 3D.</li>
+<li><strong>Service worker solo su Pages.</strong> Sul PC una copia salvata potrebbe mostrare una versione vecchia.</li>
+</ul>
+<h2 id="s5">5. Che cosa è stato provato</h2>
+<table>
+<thead><tr><th>Prova</th><th>Esito</th></tr></thead>
+<tbody>
+<tr><td>Test del backend con PostgreSQL 16 e pgvector</td><td>2 superati</td></tr>
+<tr><td>Stato: le chiavi non compaiono mai nella risposta</td><td>superato</td></tr>
+<tr><td>nginx: pagine interne, inoltro al backend, rifiuto di altri nomi</td><td>superato</td></tr>
+<tr><td>Versione per Pages: apertura senza rete dopo la prima visita</td><td>superato in Chrome</td></tr>
+<tr><td>Costruzione delle immagini Docker e icona sul Desktop</td><td><strong>da provare sul tuo PC</strong></td></tr>
+</tbody>
+</table>
+
+<h2 id="s6">6. Se qualcosa non va</h2>
+<ul>
+<li><strong>Porta occupata:</strong> crea <code>.env</code> con <code>FRONTEND_PORT=8107</code>.</li>
+<li><strong>L'icona non apre l'app:</strong> leggi <code>%LOCALAPPDATA%\RosaVenti\avvio.log</code>.</li>
+<li><strong>Pages mostra errore 404:</strong> controlla che la sorgente sia <em>GitHub Actions</em> e rilancia il flusso.</li>
+</ul>
+</div>
+</body>
+</html>

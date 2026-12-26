@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1: rosa classica · Rosa dei venti</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html, body { background: #fff; }
+body { margin: 0; color: #1c1c1c; font: 16px/1.62 "IBM Plex Sans", "Segoe UI", Arial, sans-serif; }
+.page { max-width: 860px; margin: 0 auto; padding: 40px 28px 72px; }
+.cover { border-bottom: 3px solid #e6a817; padding-bottom: 20px; margin-bottom: 24px; }
+.kicker, .meta { font-size: 13px; color: #5f5f5f; margin: 0; }
+h1 { font-size: 36px; line-height: 1.15; margin: 10px 0; color: #e6a817; }
+.subtitle { font-size: 18px; margin: 0 0 8px; }
+h2 { font-size: 25px; line-height: 1.25; color: #e6a817; margin: 46px 0 14px; }
+h3 { font-size: 18px; margin: 26px 0 8px; }
+p, ul, ol { margin: 0 0 14px; }
+li { margin: 4px 0; }
+a { color: #8a6200; }
+.summary, .toc { background: #fffdf0; border-left: 3px solid #e6a817; padding: 14px 20px; margin: 0 0 24px; }
+.summary p { margin: 0; }
+.toc ol { margin: 4px 0 0; padding-left: 22px; }
+.toc a { color: #1c1c1c; text-decoration: none; }
+code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: .88em; background: #f0ede8; color: #8b4513; padding: 1px 5px; border-radius: 3px; }
+.label { display: inline-block; background: #f5edd8; color: #5c4a14; font: 12px "IBM Plex Mono", Consolas, monospace; padding: 3px 10px; border-left: 3px solid #e6a817; }
+pre { margin: 0 0 18px; background: #fffdf0; border-left: 3px solid #e6a817; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+pre code { background: none; color: #000; padding: 0; font-size: inherit; }
+pre .k { color: #b8860b; font-weight: 600; }
+pre .s { color: #2e7d32; }
+pre .v { color: #6a1b9a; font-style: italic; }
+pre .c { color: #6a6a6a; font-style: italic; }
+pre .f { color: #1565c0; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14.5px; }
+thead th { background: #e6a817; color: #1c1c1c; text-align: left; padding: 8px 10px; }
+td { padding: 8px 10px; border-bottom: 1px solid #e7e2d6; vertical-align: top; }
+.warn { background: #fff8e1; border-left: 3px solid #e6a817; padding: 12px 16px; margin: 0 0 18px; }
+.ok { background: #e8f5e9; border-left: 3px solid #2e7d32; padding: 12px 16px; margin: 0 0 18px; }
+@media print {
+  @page { size: A4; margin: 14mm 0; }
+  body { font-size: 11pt; }
+  .page { max-width: none; padding: 0 12mm; }
+  pre { white-space: pre-wrap; }
+  pre, table, .warn, .ok, .summary, .toc { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="cover">
+<p class="kicker">Rosa dei venti</p>
+<h1>F1: rosa classica</h1>
+<p class="subtitle">Dai sensori del telefono al nome del vento.</p>
+<p class="meta">26 dicembre 2026</p>
+</header>
+
+<div class="summary"><p><strong>In sintesi.</strong> La rosa mostra 16 venti e si orienta con il telefono: in piano è una bussola, alzata mostra l'orizzonte. La direzione è riferita al nord geografico. Ai venti si aggiungono le schede di Bora e Föhn.</p></div>
+
+<nav class="toc"><strong>Indice</strong>
+<ol>
+<li><a href="#s1">Usarla</a></li>
+<li><a href="#s2">Dal sensore al nord</a></li>
+<li><a href="#s3">Declinazione magnetica</a></li>
+<li><a href="#s4">Le schede</a></li>
+<li><a href="#s5">Che cosa è stato provato</a></li>
+<li><a href="#s6">Prova da fare sull'iPhone</a></li>
+</ol></nav>
+
+<h2 id="s1">1. Usarla</h2>
+<ol>
+<li>Tocca «Usa il telefono» e concedi il permesso ai sensori.</li>
+<li>Tieni il telefono in piano per qualche secondo: la bussola trova il nord.</li>
+<li>Gira su te stesso. In alto leggi i gradi e il vento che soffia da quella parte.</li>
+<li>Alza il telefono: compare l'orizzonte.</li>
+<li>Tocca un vento per leggerlo. Un secondo tocco lo lascia andare.</li>
+</ol>
+<p>Se la direzione non torna, disegna un 8 nell'aria con il telefono, lontano da metalli e magneti. Puoi anche trascinare la rosa: la correzione resta visibile e si azzera con un tocco.</p>
+<p>Sul PC si trascina la rosa. «Orizzonte» mostra la stessa vista del telefono alzato.</p>
+<h2 id="s2">2. Dal sensore al nord</h2>
+<p>Su iPhone il giroscopio è preciso ma parte da uno zero qualsiasi. La bussola conosce il nord magnetico, ma è affidabile solo con il telefono quasi in piano. L'app usa il giroscopio per i movimenti e la bussola per correggerne lo zero poco per volta. Quando alzi il telefono la correzione resta ferma e la direzione non salta.</p>
+<span class="label">frontend/src/engine/north.ts</span>
+<pre><code><span class="k">const</span> <span class="v">wanted</span> = heading + declination - <span class="k">azimuthOf</span>(device.u)
+<span class="k">this</span>.offset = <span class="k">norm360</span>(<span class="k">this</span>.hasNorth
+  ? <span class="k">this</span>.offset + <span class="k">angleDiff</span>(<span class="k">this</span>.offset, wanted) * 0.06   <span class="c">// poco per volta</span>
+  : wanted)                                              <span class="c">// prima lettura</span></code></pre>
+<p><code>angleDiff</code> prende sempre la via più breve: fra 350° e 10° ci sono 20°, non 340°.</p>
+<h2 id="s3">3. Declinazione magnetica</h2>
+<p>A Mantova la bussola punta circa 4° a est del nord geografico. Il valore viene dal World Magnetic Model 2025 di NOAA e British Geological Survey, calcolato sul dispositivo. Il modello vale fino al 2030. La formula è nella pagina «Metodo» dell'app.</p>
+<p>La bussola di Safari è riferita al nord magnetico: lo conferma il <a href="https://github.com/WebKit/WebKit/blob/main/Source/WebCore/platform/ios/WebCoreMotionManager.mm">codice di WebKit</a>, che legge <code>magneticHeading</code>.</p>
+<h2 id="s4">4. Le schede</h2>
+<p>Ogni scheda ha origine del nome, carattere, stagione, zone e fonti. Tre punti da conoscere:</p>
+<ul>
+<li><strong>Origini discusse.</strong> Per Scirocco, Libeccio e Maestrale le fonti non concordano. La scheda riporta le versioni invece di sceglierne una.</li>
+<li><strong>Venti intermedi.</strong> La tradizione dà loro un nome composto, non un carattere proprio. Le schede lo dicono e rimandano ai due venti vicini.</li>
+<li><strong>Dati mancanti.</strong> Dove le fonti non indicano stagione o zona, la scheda lo scrive.</li>
+</ul>
+<p>I testi sono in <code>frontend/src/data/winds.ts</code>.</p>
+<h2 id="s5">5. Che cosa è stato provato</h2>
+<table>
+<thead><tr><th>Prova</th><th>Esito</th></tr></thead>
+<tbody>
+<tr><td>Campo magnetico contro i 100 valori di prova della NOAA</td><td>scarto massimo ammesso 0,11 nT per componente e 0,006° in declinazione: tutti superati</td></tr>
+<tr><td>Declinazione a Mantova contro la libreria pygeomag</td><td>4,02° in entrambi</td></tr>
+<tr><td>8 direzioni, telefono in piano e alzato, con sensori simulati</td><td>tutte corrette</td></tr>
+<tr><td>Bussola sbagliata di 180° a telefono alzato</td><td>la direzione non si sposta</td></tr>
+<tr><td>Tremolio della bussola di ±8°</td><td>ridotto a meno di 1°</td></tr>
+<tr><td>Tocco, trascinamento, schermo da telefono</td><td>superati in Chrome</td></tr>
+<tr><td>iPhone reale</td><td><strong>da provare: è ciò che chiude la fase</strong></td></tr>
+</tbody>
+</table>
+
+<h2 id="s6">6. Prova da fare sull'iPhone</h2>
+<ol>
+<li>All'aperto, lontano da auto e ringhiere, apri l'app Bussola e trova il nord.</li>
+<li>Nella Bussola attiva «Usa nord vero» (Impostazioni, App, Bussola), così il confronto è alla pari.</li>
+<li>Apri Rosa dei venti, tieni il telefono in piano e confronta le 8 direzioni.</li>
+<li>Per ogni direzione alza il telefono senza girarti: i gradi devono restare quasi uguali.</li>
+</ol>
+<div class="ok"><strong>Esito atteso.</strong> Differenze entro 10° in piano e nessun salto quando alzi il telefono.</div>
+</div>
+</body>
+</html>
