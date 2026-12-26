@@ -32,6 +32,10 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/rosaventi
       DB_USER: rosaventi
       CHAT_PROVIDER: ${CHAT_PROVIDER:-anthropic}
+      ANTHROPIC_CHAT_MODEL: ${ANTHROPIC_CHAT_MODEL:-claude-haiku-5-5}
+      OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-gpt-6-luna}
+      WEEKLY_MAX_EUR: ${WEEKLY_MAX_EUR:-3}
+      DAILY_MAX_REQUESTS: ${DAILY_MAX_REQUESTS:-20}
       TZ: Europe/Rome
       JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=70
     secrets:

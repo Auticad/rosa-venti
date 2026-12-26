@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F2: dati e rosa statistica, rosa in 3D · Rosa dei venti</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html, body { background: #fff; }
+body { margin: 0; color: #1c1c1c; font: 16px/1.62 "IBM Plex Sans", "Segoe UI", Arial, sans-serif; }
+.page { max-width: 860px; margin: 0 auto; padding: 40px 28px 72px; }
+.cover { border-bottom: 3px solid #e6a817; padding-bottom: 20px; margin-bottom: 24px; }
+.kicker, .meta { font-size: 13px; color: #5f5f5f; margin: 0; }
+h1 { font-size: 36px; line-height: 1.15; margin: 10px 0; color: #e6a817; }
+.subtitle { font-size: 18px; margin: 0 0 8px; }
+h2 { font-size: 25px; line-height: 1.25; color: #e6a817; margin: 46px 0 14px; }
+h3 { font-size: 18px; margin: 26px 0 8px; }
+p, ul, ol { margin: 0 0 14px; }
+li { margin: 4px 0; }
+a { color: #8a6200; }
+.summary, .toc { background: #fffdf0; border-left: 3px solid #e6a817; padding: 14px 20px; margin: 0 0 24px; }
+.summary p { margin: 0; }
+.toc ol { margin: 4px 0 0; padding-left: 22px; }
+.toc a { color: #1c1c1c; text-decoration: none; }
+code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: .88em; background: #f0ede8; color: #8b4513; padding: 1px 5px; border-radius: 3px; }
+.label { display: inline-block; background: #f5edd8; color: #5c4a14; font: 12px "IBM Plex Mono", Consolas, monospace; padding: 3px 10px; border-left: 3px solid #e6a817; }
+pre { margin: 0 0 18px; background: #fffdf0; border-left: 3px solid #e6a817; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+pre code { background: none; color: #000; padding: 0; font-size: inherit; }
+pre .k { color: #b8860b; font-weight: 600; }
+pre .s { color: #2e7d32; }
+pre .v { color: #6a1b9a; font-style: italic; }
+pre .c { color: #6a6a6a; font-style: italic; }
+pre .f { color: #1565c0; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14.5px; }
+thead th { background: #e6a817; color: #1c1c1c; text-align: left; padding: 8px 10px; }
+td { padding: 8px 10px; border-bottom: 1px solid #e7e2d6; vertical-align: top; }
+.warn { background: #fff8e1; border-left: 3px solid #e6a817; padding: 12px 16px; margin: 0 0 18px; }
+.ok { background: #e8f5e9; border-left: 3px solid #2e7d32; padding: 12px 16px; margin: 0 0 18px; }
+@media print {
+  @page { size: A4; margin: 14mm 0; }
+  body { font-size: 11pt; }
+  .page { max-width: none; padding: 0 12mm; }
+  pre { white-space: pre-wrap; }
+  pre, table, .warn, .ok, .summary, .toc { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="cover">
+<p class="kicker">Rosa dei venti</p>
+<h1>F2: dati e rosa statistica, rosa in 3D</h1>
+<p class="subtitle">Dalle ore di vento ai petali, piani o in rilievo.</p>
+<p class="meta">26 dicembre 2026</p>
+</header>
+
+<div class="summary"><p><strong>In sintesi.</strong> Si sceglie un luogo e l'app scarica fino a dieci anni di vento orario. Ne ricava la rosa statistica, le calme, la direzione media e gli andamenti per mese e per ora. Rosa classica e rosa statistica hanno anche la vista 3D.</p></div>
+
+<nav class="toc"><strong>Indice</strong>
+<ol>
+<li><a href="#s1">Usarla</a></li>
+<li><a href="#s2">Da dove vengono i dati</a></li>
+<li><a href="#s3">Come si costruisce la rosa</a></li>
+<li><a href="#s4">La vista 3D</a></li>
+<li><a href="#s5">Che cosa è stato provato</a></li>
+</ol></nav>
+
+<h2 id="s1">1. Usarla</h2>
+<ol>
+<li>Apri <strong>Dati</strong> e scegli una città, cerca un luogo, usa la tua posizione o scrivi le coordinate.</li>
+<li>Scegli periodo e modello. «ERA5, serie omogenea» serve a confrontare anni diversi: il modello non cambia nel tempo.</li>
+<li>Filtra per stagione e fascia oraria e scegli l'unità.</li>
+<li>Tocca un petalo per leggerlo. «3D» mostra le stesse frequenze come colonne.</li>
+<li>In fondo alla pagina puoi caricare il CSV di una stazione e indicare le colonne.</li>
+</ol>
+<h2 id="s2">2. Da dove vengono i dati</h2>
+<p>Da <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a>, licenza CC BY 4.0, uso gratuito non commerciale. Sono medie orarie di modelli con maglie di 9-25 km: descrivono bene il vento generale, meno bene brezze, valli e città.</p>
+<ul>
+<li>La serie scaricata resta nel browser e si rivede senza rete.</li>
+<li>Le ore sono solari locali, UTC più un'ora ogni 15° di longitudine. L'ora legale sposterebbe le brezze di un'ora fra estate e inverno.</li>
+<li>A ogni pubblicazione GitHub prepara cinque anni di dati per le sei città, così il telefono li apre subito.</li>
+</ul>
+<h2 id="s3">3. Come si costruisce la rosa</h2>
+<ol>
+<li>Sotto 0,5 m/s l'ora è una calma: si conta al centro, senza direzione.</li>
+<li>Le altre ore vanno in 16 settori di 22,5° e in 6 classi di velocità.</li>
+<li>Ogni petalo è la quota di ore del settore sul totale.</li>
+</ol>
+<p>Le stazioni spesso arrotondano le direzioni a 10°. In un settore di 22,5° cadono allora due oppure tre valori possibili, e la rosa mostra petali falsi. L'app riconosce l'arrotondamento e divide fra due settori le osservazioni a cavallo del confine.</p>
+<span class="label">frontend/src/engine/wind.ts</span>
+<pre><code>const inside = res ? Math.min(1, (confine - x) / res) : 1
+counts[a][k] += inside                       <span class="c">// parte nel settore</span>
+if (inside &lt; 1) counts[a + 1][k] += 1 - inside   <span class="c">// parte nel vicino</span></code></pre>
+<h2 id="s4">4. La vista 3D</h2>
+<p>È disegnata con Three.js, caricato solo quando la apri.</p>
+<ul>
+<li><strong>Rosa classica</strong>: stella in rilievo e scie d'aria che partono dal vento scelto.</li>
+<li><strong>Rosa statistica</strong>: l'altezza della colonna è proporzionale alla frequenza, i colori sono le classi di velocità.</li>
+<li><strong>Con il telefono</strong>: lo schermo è una finestra sulla rosa. La camera usa gli stessi tre assi calcolati per bussola e orizzonte.</li>
+<li><strong>Senza sensori</strong>: trascina in ogni direzione.</li>
+</ul>
+<p>Per leggere valori precisi resta migliore la rosa piana: in prospettiva le colonne lontane sembrano più piccole.</p>
+<h2 id="s5">5. Che cosa è stato provato</h2>
+<table>
+<thead><tr><th>Prova</th><th>Esito</th></tr></thead>
+<tbody>
+<tr><td>Direzione media, R, deviazione circolare, test di Rayleigh, Weibull</td><td>coincidono con numpy e scipy</td></tr>
+<tr><td>Direzioni uniformi arrotondate a 10°</td><td>16 petali uguali</td></tr>
+<tr><td>CSV italiani e internazionali</td><td>letti; le righe non valide si contano e si segnalano</td></tr>
+<tr><td>3D con sensori simulati</td><td>nord, est e ovest corretti, in piano e inclinato</td></tr>
+<tr><td>Dati veri di Open-Meteo, 3D su iPhone</td><td><strong>da provare</strong></td></tr>
+</tbody>
+</table>
+<div class="warn"><strong>Da controllare.</strong> Le prove usano dati finti nella forma descritta dalla documentazione di Open-Meteo, perché l'ambiente di sviluppo non raggiunge quel servizio. La prima apertura della pagina Dati è la prova con i dati veri.</div>
+</div>
+</body>
+</html>

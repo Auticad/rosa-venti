@@ -1,17 +1,41 @@
 package it.rosaventi.config;
 
+import java.math.BigDecimal;
+import java.util.Map;
+
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.PositiveOrZero;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
 @ConfigurationProperties(prefix = "app")
 @Validated
-public record AppProperties(@NotNull Ai ai) {
+public record AppProperties(@NotNull Ai ai, @NotNull Limits limits) {
+
+    /** Dollari per milione di token. */
+    public record Price(@NotNull BigDecimal input, @NotNull BigDecimal output) {
+    }
 
     /** Le chiavi restano nel backend: l'interfaccia sa solo se ci sono, mai quali sono. */
-    public record Ai(@NotNull @Pattern(regexp = "anthropic|openai") String chatProvider, String anthropicApiKey, String openaiApiKey) {
+    public record Ai(@NotNull @Pattern(regexp = "anthropic|openai") String chatProvider, String anthropicApiKey,
+                     String openaiApiKey, String anthropicModel, String openaiModel, String embeddingModel,
+                     String anthropicBaseUrl, String openaiBaseUrl, String anthropicThinking, String openaiReasoningEffort,
+                     @NotNull Map<String, Price> prices, @NotNull BigDecimal eurPerUsd) {
+
+        public boolean anthropicChat() {
+            return "anthropic".equals(chatProvider);
+        }
+
+        public String chatModel() {
+            return anthropicChat() ? anthropicModel : openaiModel;
+        }
+
+        public boolean hasChatKey() {
+            return anthropicChat() ? hasAnthropicKey() : hasOpenaiKey();
+        }
 
         public boolean hasAnthropicKey() {
             return anthropicApiKey != null && !anthropicApiKey.isBlank();
@@ -25,5 +49,9 @@ public record AppProperties(@NotNull Ai ai) {
         public String toString() {
             return "Ai[chatProvider=" + chatProvider + ", chiavi nascoste]";
         }
+    }
+
+    /** Tetti: euro a settimana (da lunedi') e domande al giorno. */
+    public record Limits(@NotNull @PositiveOrZero BigDecimal weeklyMaxEur, @Min(0) int dailyMaxRequests) {
     }
 }

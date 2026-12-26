@@ -48,6 +48,8 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm test
+      # i brani usati dalla chat devono coincidere con i testi dell'interfaccia
+      - run: npm run indice && git diff --exit-code -- ../backend/src/main/resources/content/brani.json
       - run: npm run build
       - run: npm run build:demo
 

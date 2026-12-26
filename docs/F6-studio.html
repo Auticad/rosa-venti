@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F6: studio di livello universitario · Rosa dei venti</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html, body { background: #fff; }
+body { margin: 0; color: #1c1c1c; font: 16px/1.62 "IBM Plex Sans", "Segoe UI", Arial, sans-serif; }
+.page { max-width: 860px; margin: 0 auto; padding: 40px 28px 72px; }
+.cover { border-bottom: 3px solid #e6a817; padding-bottom: 20px; margin-bottom: 24px; }
+.kicker, .meta { font-size: 13px; color: #5f5f5f; margin: 0; }
+h1 { font-size: 36px; line-height: 1.15; margin: 10px 0; color: #e6a817; }
+.subtitle { font-size: 18px; margin: 0 0 8px; }
+h2 { font-size: 25px; line-height: 1.25; color: #e6a817; margin: 46px 0 14px; }
+h3 { font-size: 18px; margin: 26px 0 8px; }
+p, ul, ol { margin: 0 0 14px; }
+li { margin: 4px 0; }
+a { color: #8a6200; }
+.summary, .toc { background: #fffdf0; border-left: 3px solid #e6a817; padding: 14px 20px; margin: 0 0 24px; }
+.summary p { margin: 0; }
+.toc ol { margin: 4px 0 0; padding-left: 22px; }
+.toc a { color: #1c1c1c; text-decoration: none; }
+code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: .88em; background: #f0ede8; color: #8b4513; padding: 1px 5px; border-radius: 3px; }
+.label { display: inline-block; background: #f5edd8; color: #5c4a14; font: 12px "IBM Plex Mono", Consolas, monospace; padding: 3px 10px; border-left: 3px solid #e6a817; }
+pre { margin: 0 0 18px; background: #fffdf0; border-left: 3px solid #e6a817; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+pre code { background: none; color: #000; padding: 0; font-size: inherit; }
+pre .k { color: #b8860b; font-weight: 600; }
+pre .s { color: #2e7d32; }
+pre .v { color: #6a1b9a; font-style: italic; }
+pre .c { color: #6a6a6a; font-style: italic; }
+pre .f { color: #1565c0; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14.5px; }
+thead th { background: #e6a817; color: #1c1c1c; text-align: left; padding: 8px 10px; }
+td { padding: 8px 10px; border-bottom: 1px solid #e7e2d6; vertical-align: top; }
+.warn { background: #fff8e1; border-left: 3px solid #e6a817; padding: 12px 16px; margin: 0 0 18px; }
+.ok { background: #e8f5e9; border-left: 3px solid #2e7d32; padding: 12px 16px; margin: 0 0 18px; }
+@media print {
+  @page { size: A4; margin: 14mm 0; }
+  body { font-size: 11pt; }
+  .page { max-width: none; padding: 0 12mm; }
+  pre { white-space: pre-wrap; }
+  pre, table, .warn, .ok, .summary, .toc { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="cover">
+<p class="kicker">Rosa dei venti</p>
+<h1>F6: studio di livello universitario</h1>
+<p class="subtitle">Nove capitoli, laboratori ed esercizi svolti.</p>
+<p class="meta">26 dicembre 2026</p>
+</header>
+
+<div class="summary"><p><strong>In sintesi.</strong> La sezione Studio parte dall'idea in parole semplici e apre derivazioni ed esercizi a richiesta. I laboratori usano i dati del luogo scelto.</p></div>
+
+<nav class="toc"><strong>Indice</strong>
+<ol>
+<li><a href="#s1">I capitoli</a></li>
+<li><a href="#s2">Un esempio: la media di 350° e 10°</a></li>
+<li><a href="#s3">Dove stanno i testi</a></li>
+<li><a href="#s4">Che cosa è stato provato</a></li>
+</ol></nav>
+
+<h2 id="s1">1. I capitoli</h2>
+<table>
+<thead><tr><th>Capitolo</th><th>Che cosa si prova</th></tr></thead>
+<tbody>
+<tr><td>Direzioni e nord</td><td>dai sensori al nord geografico (ex pagina Metodo)</td></tr>
+<tr><td>Leggere la rosa</td><td>settori, classi e altezza del petalo: come la grafica cambia l'impressione</td></tr>
+<tr><td>Statistica circolare</td><td>media sbagliata e media giusta sugli stessi dati</td></tr>
+<tr><td>Weibull e potenza del vento</td><td>adattamento ai dati, errore della sola media</td></tr>
+<tr><td>Il vento e la quota</td><td>profilo logaritmico e rugosità</td></tr>
+<tr><td>Pressione e vento geostrofico</td><td>gradiente, latitudine, attrito</td></tr>
+<tr><td>Brezze e orografia</td><td>giorno contro notte, föhn passo per passo</td></tr>
+<tr><td>Città a confronto</td><td>sei città con la stessa scala</td></tr>
+<tr><td>Due progetti completi</td><td>un percorso guidato dall'inizio alla fine</td></tr>
+</tbody>
+</table>
+<h2 id="s2">2. Un esempio: la media di 350° e 10°</h2>
+<p>La media aritmetica è 180°, cioè sud. La risposta giusta è nord. Si trasforma ogni direzione in una freccia, si sommano le frecce e si legge la direzione della somma. La lunghezza R dice quanto le direzioni concordano: se è vicina a 0 la direzione media non ha significato, e l'app scrive «non significativa».</p>
+<h2 id="s3">3. Dove stanno i testi</h2>
+<p>Sono in <code>frontend/src/data/chapters.ts</code>. Gli stessi testi alimentano la ricerca e la chat. Dopo una modifica:</p>
+<pre><code>cd frontend
+npm run indice    <span class="c"># aggiorna i brani per la chat</span>
+npm test</code></pre>
+<h2 id="s4">4. Che cosa è stato provato</h2>
+<table>
+<thead><tr><th>Prova</th><th>Esito</th></tr></thead>
+<tbody>
+<tr><td>Formule di tutti i capitoli</td><td>disegnate senza errori</td></tr>
+<tr><td>Soluzioni numeriche degli esercizi</td><td>ricalcolate a mano una per una</td></tr>
+<tr><td>Collegamenti interni e fonti</td><td>esistenti</td></tr>
+<tr><td>Revisione di uno specialista</td><td><strong>non fatta</strong>: i testi sono scritti con l'aiuto dell'AI dalle fonti indicate</td></tr>
+</tbody>
+</table>
+</div>
+</body>
+</html>

@@ -10,6 +10,9 @@ secrets/
 **/dist/
 **/dist-demo/
 
+# dati del vento scaricati durante la pubblicazione
+frontend/public/dati/
+
 # editor, sistema operativo, log
 .idea/
 .vscode/

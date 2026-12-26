@@ -2,7 +2,8 @@
    - pagina: prima la rete, in mancanza la copia salvata;
    - file dello stesso sito: prima la copia salvata (i nomi cambiano a ogni versione);
    - altri siti: non intercettati. */
-const CACHE = 'rosa-venti-v1'
+// Il numero va aumentato a ogni pubblicazione che cambia i file con nome fisso (icone, dati).
+const CACHE = 'rosa-venti-v2'
 const SHELL = ['./', 'manifest.webmanifest']
 
 self.addEventListener('install', (e) => {

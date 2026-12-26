@@ -32,16 +32,19 @@ La colonna «Origine» distingue le scelte di Pietro (P) dalle proposte di Claud
 | Tetti della chat | 3 € a settimana e 20 domande al giorno, separati dalle altre app | C |
 | Fornitore AI | Anthropic fino all'8 gennaio 2027, poi OpenAI; embedding sempre OpenAI | C |
 | Accesso | nessuna pagina di accesso: la porta è aperta solo su questo PC | C |
+| Vista 3D | rosa classica in rilievo e rosa statistica a colonne, guidate dal telefono; la rosa piana resta il riferimento per leggere i valori | P |
+| Calma | sotto 0,5 m/s | C |
+| Ore | solari locali, senza ora legale, così le brezze restano allineate al Sole | C |
 | Pubblicazione | repository `rosa-venti`, licenza MIT, GitHub Pages | C |
 
 ## Struttura
 
-- **Frontend:** React, TypeScript, Vite, Tabler; installabile come PWA. Three.js si aggiunge quando serve una vista 3D.
+- **Frontend:** React, TypeScript, Vite, Tabler; installabile come PWA. Three.js per la vista 3D, caricato solo quando si apre.
 - **Calcoli:** nel browser, in TypeScript. Funzionano su PC e telefono.
 - **Backend, solo sul PC:** Spring Boot, Java 21, PostgreSQL con pgvector, Docker. Serve alla chat.
 - **Base di partenza:** Meccanica quantistica per struttura, ricerca e chat; Sistema solare per il modulo di puntamento.
 - **GitHub Pages:** tutta l'app tranne la chat AI. Serve anche per i sensori, che richiedono HTTPS.
-- **Dati pronti:** le sei città hanno dati già riassunti nel repository, così il confronto funziona anche offline.
+- **Dati pronti:** le sei città hanno cinque anni di dati preparati da GitHub a ogni pubblicazione e una volta al mese. Se mancano, l'app li chiede a Open-Meteo.
 
 ## Regole
 
@@ -67,21 +70,27 @@ Ogni fase comprende test e guida HTML in `docs/` e parte dopo il via di Pietro.
 
 | Fase | Contenuto | Si chiude quando | Stato |
 |---|---|---|---|
-| F0 | Struttura, Docker, Tabler, navigazione, avvio dal Desktop, predisposizione di Pages | l'app si apre sul PC e, dopo il push, sull'iPhone | sviluppata, da provare sul PC |
-| F1 | Rosa classica: 16 direzioni, schede al tocco, bussola in piano, orizzonte, declinazione, correzione a mano, trascinamento su PC | sull'iPhone le 8 direzioni principali sono corrette, entro l'errore della bussola | sviluppata, da provare sull'iPhone |
-| F2 | Dati e rosa statistica: Open-Meteo, CSV, periodo, stagione, ora, classi di velocità, calme | le frequenze sommano a 100% e coincidono con il calcolo in Python | da fare |
-| F3 | Edifici ed energia: ventilazione naturale, distribuzione di Weibull, profilo del vento con la quota, energia di una turbina | i risultati coincidono con casi noti | da fare |
-| F4 | Ambiente e agricoltura: settore sottovento sulla mappa, barriere frangivento, finestre con minor rischio di deriva | ogni soglia ha fonte e limite dichiarato | da fare |
-| F5 | Nautica, aviazione, sport: andature, vento al traverso, direzioni adatte a uno spot | il vento al traverso coincide con la formula esatta | da fare |
-| F6 | Didattica universitaria: statistica circolare, lettura dei grafici polari, gradiente di pressione e vento geostrofico, brezze e orografia, confronto fra città, progetti su energia e inquinamento | ogni modulo ha derivazione, fonti ed esercizi svolti | da fare |
-| F7 | Ricerca e chat: citazione del brano, rifiuto dei temi estranei, voce, tetti; sul telefono risposte dai testi | la fonte giusta è fra le prime 5 nell'85% delle prove | da fare |
-| F8 | Quiz, esportazione CSV e PNG, uso offline | ogni risposta ha spiegazione e fonte | da fare |
-| F9 | Verifica finale, README, testi per About e topics | test superati e prova di Pietro su PC e iPhone | da fare |
+| F0 | Struttura, Docker, Tabler, navigazione, avvio dal Desktop, predisposizione di Pages | l'app si apre sul PC e, dopo il push, sull'iPhone | sviluppata, pubblicata |
+| F1 | Rosa classica: 16 direzioni, schede al tocco, bussola in piano, orizzonte, declinazione, correzione a mano, trascinamento su PC | sull'iPhone le 8 direzioni principali sono corrette, entro l'errore della bussola | confermata da Pietro sul telefono |
+| F2 | Dati e rosa statistica: Open-Meteo, CSV, periodo, stagione, ora, classi di velocità, calme | le frequenze sommano a 100% e coincidono con il calcolo in Python | sviluppata, da provare |
+| F3 | Edifici ed energia: ventilazione naturale, distribuzione di Weibull, profilo del vento con la quota, energia di una turbina | i risultati coincidono con casi noti | sviluppata, da provare |
+| F4 | Ambiente e agricoltura: settore sottovento sulla mappa, barriere frangivento, finestre con minor rischio di deriva | ogni soglia ha fonte e limite dichiarato | sviluppata, da provare |
+| F5 | Nautica, aviazione, sport: andature, vento al traverso, direzioni adatte a uno spot | il vento al traverso coincide con la formula esatta | sviluppata, da provare |
+| F6 | Didattica universitaria: statistica circolare, lettura dei grafici polari, gradiente di pressione e vento geostrofico, brezze e orografia, confronto fra città, progetti su energia e inquinamento | ogni modulo ha derivazione, fonti ed esercizi svolti | sviluppata, da provare |
+| F7 | Ricerca e chat: citazione del brano, rifiuto dei temi estranei, voce, tetti; sul telefono risposte dai testi | la fonte giusta è fra le prime 5 nell'85% delle prove | sviluppata, da provare |
+| F8 | Quiz, esportazione CSV e PNG, uso offline | ogni risposta ha spiegazione e fonte | sviluppata, da provare |
+| F9 | Verifica finale, README, testi per About e topics | test superati e prova di Pietro su PC e iPhone | sviluppata, da provare |
 
-## Da verificare durante lo sviluppo
+## Verificato durante lo sviluppo
 
-- F2: come Open-Meteo conta le richieste su molti anni e quali serie offrono il vento a 100 m. Il servizio gratuito vale solo per usi non commerciali e chiede di citare la fonte.
-- F4: soglie di vento per i trattamenti, da fonti italiane ufficiali; l'etichetta del prodotto prevale sempre.
+- Open-Meteo: uso gratuito non commerciale, licenza CC BY 4.0; le richieste su molti anni valgono più di una chiamata (circa 26 per anno). Il vento a 100 m è disponibile.
+- Soglie per i trattamenti: Università di Torino; l'etichetta del prodotto prevale sempre.
+
+## Da provare
+
+- Dati veri di Open-Meteo: qui le prove usano dati finti nella stessa forma.
+- 3D con i sensori dell'iPhone.
+- Immagini Docker della nuova versione e chat con le chiavi vere: controllo di tema e qualità delle risposte.
 
 ## Rimandati a dopo F9
 

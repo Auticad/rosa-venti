@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F7: ricerca e chat · Rosa dei venti</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html, body { background: #fff; }
+body { margin: 0; color: #1c1c1c; font: 16px/1.62 "IBM Plex Sans", "Segoe UI", Arial, sans-serif; }
+.page { max-width: 860px; margin: 0 auto; padding: 40px 28px 72px; }
+.cover { border-bottom: 3px solid #e6a817; padding-bottom: 20px; margin-bottom: 24px; }
+.kicker, .meta { font-size: 13px; color: #5f5f5f; margin: 0; }
+h1 { font-size: 36px; line-height: 1.15; margin: 10px 0; color: #e6a817; }
+.subtitle { font-size: 18px; margin: 0 0 8px; }
+h2 { font-size: 25px; line-height: 1.25; color: #e6a817; margin: 46px 0 14px; }
+h3 { font-size: 18px; margin: 26px 0 8px; }
+p, ul, ol { margin: 0 0 14px; }
+li { margin: 4px 0; }
+a { color: #8a6200; }
+.summary, .toc { background: #fffdf0; border-left: 3px solid #e6a817; padding: 14px 20px; margin: 0 0 24px; }
+.summary p { margin: 0; }
+.toc ol { margin: 4px 0 0; padding-left: 22px; }
+.toc a { color: #1c1c1c; text-decoration: none; }
+code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: .88em; background: #f0ede8; color: #8b4513; padding: 1px 5px; border-radius: 3px; }
+.label { display: inline-block; background: #f5edd8; color: #5c4a14; font: 12px "IBM Plex Mono", Consolas, monospace; padding: 3px 10px; border-left: 3px solid #e6a817; }
+pre { margin: 0 0 18px; background: #fffdf0; border-left: 3px solid #e6a817; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+pre code { background: none; color: #000; padding: 0; font-size: inherit; }
+pre .k { color: #b8860b; font-weight: 600; }
+pre .s { color: #2e7d32; }
+pre .v { color: #6a1b9a; font-style: italic; }
+pre .c { color: #6a6a6a; font-style: italic; }
+pre .f { color: #1565c0; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14.5px; }
+thead th { background: #e6a817; color: #1c1c1c; text-align: left; padding: 8px 10px; }
+td { padding: 8px 10px; border-bottom: 1px solid #e7e2d6; vertical-align: top; }
+.warn { background: #fff8e1; border-left: 3px solid #e6a817; padding: 12px 16px; margin: 0 0 18px; }
+.ok { background: #e8f5e9; border-left: 3px solid #2e7d32; padding: 12px 16px; margin: 0 0 18px; }
+@media print {
+  @page { size: A4; margin: 14mm 0; }
+  body { font-size: 11pt; }
+  .page { max-width: none; padding: 0 12mm; }
+  pre { white-space: pre-wrap; }
+  pre, table, .warn, .ok, .summary, .toc { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="cover">
+<p class="kicker">Rosa dei venti</p>
+<h1>F7: ricerca e chat</h1>
+<p class="subtitle">Risposte con fonti, dentro il tema, con un tetto di spesa.</p>
+<p class="meta">26 dicembre 2026</p>
+</header>
+
+<div class="summary"><p><strong>In sintesi.</strong> Sul telefono si cercano i testi dell'app, senza rete e senza AI. Sul PC c'è anche la chat: risponde solo con i brani dell'app, li cita e rifiuta le domande fuori tema.</p></div>
+
+<nav class="toc"><strong>Indice</strong>
+<ol>
+<li><a href="#s1">Usarla</a></li>
+<li><a href="#s2">Il percorso di una domanda</a></li>
+<li><a href="#s3">Costi</a></li>
+<li><a href="#s4">Sicurezza</a></li>
+<li><a href="#s5">Che cosa è stato provato</a></li>
+</ol></nav>
+
+<h2 id="s1">1. Usarla</h2>
+<ul>
+<li><strong>Telefono:</strong> «Chiedi» mostra i brani più vicini alla domanda. Si può dettare, se il browser lo permette.</li>
+<li><strong>PC:</strong> «Chat con l'AI» scrive una risposta con le citazioni; «Cerca nei testi» resta gratuita.</li>
+</ul>
+<h2 id="s2">2. Il percorso di una domanda</h2>
+<ol>
+<li>Poche regole fisse fermano gratis i tentativi evidenti di cambiare le istruzioni.</li>
+<li>Il modello classifica la domanda: in tema, fuori tema o aggiramento. Una risposta illeggibile vale come rifiuto.</li>
+<li>La ricerca sceglie sette brani, per parole e, con la chiave OpenAI, anche per significato.</li>
+<li>Il modello scrive usando solo quei brani e citandoli.</li>
+<li>Il programma toglie le citazioni a brani inesistenti.</li>
+<li>Se i brani non bastano la chat lo dice, senza inventare.</li>
+</ol>
+<p>La chat non conosce il vento di oggi e non calcola: rimanda alle pagine Dati e Strumenti.</p>
+<h2 id="s3">3. Costi</h2>
+<table>
+<thead><tr><th>Limite</th><th>Valore</th><th>Dove si cambia</th></tr></thead>
+<tbody>
+<tr><td>Spesa settimanale</td><td>3 €</td><td><code>WEEKLY_MAX_EUR</code> in <code>.env</code></td></tr>
+<tr><td>Domande al giorno</td><td>20</td><td><code>DAILY_MAX_REQUESTS</code></td></tr>
+<tr><td>Fornitore</td><td>Anthropic</td><td><code>CHAT_PROVIDER=openai</code>, da usare dopo l'8 gennaio 2027</td></tr>
+</tbody>
+</table>
+<p>Il costo massimo si prenota prima di ogni chiamata e si corregge dopo: due domande insieme non possono superare il tetto. I consumi si leggono sotto la chat e in Informazioni.</p>
+<h2 id="s4">4. Sicurezza</h2>
+<p>Non c'è password, perché l'app risponde solo da questo PC. Resta un rischio: un sito aperto nel browser potrebbe chiamare localhost e spendere il credito. Ogni richiesta che scrive deve avere l'intestazione <code>X-Rosa-Venti</code>: un altro sito non può aggiungerla senza un permesso che il server non dà. Le chiavi restano in <code>secrets/</code> e non arrivano mai al browser.</p>
+<h2 id="s5">5. Che cosa è stato provato</h2>
+<table>
+<thead><tr><th>Prova</th><th>Esito</th></tr></thead>
+<tbody>
+<tr><td>Brano giusto fra i primi 5, ricerca per parole</td><td>53 domande su 54 (obiettivo 85%)</td></tr>
+<tr><td>Backend, 13 prove con finti fornitori</td><td>tutte superate: tetti, citazioni, rifiuti, conversazioni</td></tr>
+<tr><td>Chat nel browser con il server vero e un finto modello</td><td>superata</td></tr>
+<tr><td>Controllo di tema e risposte con le chiavi vere</td><td><strong>da provare</strong></td></tr>
+</tbody>
+</table>
+<div class="warn"><strong>Come leggere 53 su 54.</strong> Le domande di prova sono state scritte insieme ai testi, quindi il risultato è ottimista. La domanda persa è «brezza estiva da ovest».</div>
+<p>In Informazioni premi «Prova la ricerca» e «Prova il controllo di tema»: usano le chiavi vere e costano meno di un centesimo.</p>
+</div>
+</body>
+</html>

@@ -17,6 +17,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [react(), ...(mode === 'demo' ? [precache()] : [])],
   define: { 'import.meta.env.VITE_DEMO': JSON.stringify(mode === 'demo' ? '1' : '') },
   base: mode === 'demo' ? './' : '/',
+  build: { chunkSizeWarningLimit: 900 },
   server: {
     port: 5182,
     proxy: { '/api': { target: 'http://localhost:8080', changeOrigin: false } },

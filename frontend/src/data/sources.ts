@@ -1,0 +1,25 @@
+/** Fonti di studio e strumenti: titolo e indirizzo. Senza indirizzo = libro a stampa. */
+export const REFS = {
+  stull10: ['R. Stull, Practical Meteorology, cap. 10: forze e venti (UBC)', 'https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet/Ch10-Forces_Winds.pdf'],
+  stull17: ['R. Stull, Meteorology for Scientists and Engineers, cap. 17: venti locali (UBC)', 'https://www.eoas.ubc.ca/books/Practical_Meteorology/mse3/Ch17-Local.pdf'],
+  stull18: ['R. Stull, Practical Meteorology, cap. 18: strato limite (UBC)', 'https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch18-abl-v102.pdf'],
+  berens: ['P. Berens, CircStat, Journal of Statistical Software 31(10), 2009', 'https://www.jstatsoft.org/v031/i10'],
+  fisher: ['N. I. Fisher, Statistical Analysis of Circular Data, Cambridge University Press, 1993', null],
+  holton: ['J. R. Holton, G. J. Hakim, An Introduction to Dynamic Meteorology, Academic Press', null],
+  weibullErr: ['Annales Geophysicae 35, 2017: errori nelle stime eoliche basate sulla Weibull', 'https://angeo.copernicus.org/articles/35/691/2017/'],
+  betz: ['Instituto Superior Técnico, Lisbona: energia eolica e limite di Betz (PDF)', 'https://fenix.tecnico.ulisboa.pt/downloadFile/1126518382254257/RER_Wind_V0.pdf'],
+  wmo: ['OMM, Guida n. 8, cap. 5: misura del vento al suolo (PDF)', 'https://old.wmo.int/extranet/pages/prog/www/IMOP/publications/CIMO-Guide/Prelim_2018_ed/8_I_5_en_MR_tc.pdf'],
+  wmoAero: ['OMM, osservazioni aeronautiche: la soglia di calma (PDF)', 'https://old.wmo.int/extranet/pages/prog/www/ISS/Meetings/IPET-CM_Marrakech2019/Documents/Annex%203_20ed_corr_01_en.pdf'],
+  openmeteo: ['Open-Meteo, archivio storico (dati CC BY 4.0)', 'https://open-meteo.com/en/docs/historical-weather-api'],
+  noaa: ['NOAA, World Magnetic Model', 'https://www.ncei.noaa.gov/products/world-magnetic-model'],
+  wbdg: ['Whole Building Design Guide, ventilazione naturale', 'https://www.wbdg.org/node/291'],
+  openings: ['Engineers Edge, portata del vento da un\'apertura (riprende ASHRAE)', 'https://www.engineersedge.com/calculators/wind_flow_through_opening_calculator_15948.htm'],
+  ashrae: ['ASHRAE Handbook, Fundamentals: flusso d\'aria attorno agli edifici', null],
+  icao: ['Fiji CAA, requisiti fisici degli aerodromi, che riprendono l\'Annesso 14 ICAO (PDF)', 'https://www.caaf.org.fj/wp-content/uploads/2025/09/SD-Aerodromes-Appendix-3-Physical-Requirements-of-an-Aerodrome-Movement-Area.pdf'],
+  faa: ['FAA AC 150/5300-13, appendice 1: analisi del vento (PDF)', 'https://corpora.tika.apache.org/base/docs/govdocs1/621/621261.pdf'],
+  usda: ['USDA, nota agroforestale 25: progettare un frangivento (PDF)', 'https://www.fs.usda.gov/nac/assets/documents/agroforestrynotes/an25w01.pdf'],
+  nrcs: ['USDA NRCS Wisconsin, norma 380 sui frangivento', 'https://efotg.sc.egov.usda.gov/api/CPSFile/40744/___'],
+  nebraska: ['Università del Nebraska, How Windbreaks Work', 'https://nfs.unl.edu/how-windbreaks-work'],
+  deriva: ['Università di Torino, buone pratiche contro la deriva, parte 2 (PDF)', 'https://iris.unito.it/retrieve/e27ce428-ada8-2581-e053-d805fe0acbaa/deriva_buone%20pratiche%20parte%202.pdf'],
+} as const satisfies Record<string, readonly [string, string | null]>
+export type RefKey = keyof typeof REFS

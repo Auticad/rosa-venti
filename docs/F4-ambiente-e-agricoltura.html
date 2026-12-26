@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F4: ambiente e agricoltura · Rosa dei venti</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html, body { background: #fff; }
+body { margin: 0; color: #1c1c1c; font: 16px/1.62 "IBM Plex Sans", "Segoe UI", Arial, sans-serif; }
+.page { max-width: 860px; margin: 0 auto; padding: 40px 28px 72px; }
+.cover { border-bottom: 3px solid #e6a817; padding-bottom: 20px; margin-bottom: 24px; }
+.kicker, .meta { font-size: 13px; color: #5f5f5f; margin: 0; }
+h1 { font-size: 36px; line-height: 1.15; margin: 10px 0; color: #e6a817; }
+.subtitle { font-size: 18px; margin: 0 0 8px; }
+h2 { font-size: 25px; line-height: 1.25; color: #e6a817; margin: 46px 0 14px; }
+h3 { font-size: 18px; margin: 26px 0 8px; }
+p, ul, ol { margin: 0 0 14px; }
+li { margin: 4px 0; }
+a { color: #8a6200; }
+.summary, .toc { background: #fffdf0; border-left: 3px solid #e6a817; padding: 14px 20px; margin: 0 0 24px; }
+.summary p { margin: 0; }
+.toc ol { margin: 4px 0 0; padding-left: 22px; }
+.toc a { color: #1c1c1c; text-decoration: none; }
+code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: .88em; background: #f0ede8; color: #8b4513; padding: 1px 5px; border-radius: 3px; }
+.label { display: inline-block; background: #f5edd8; color: #5c4a14; font: 12px "IBM Plex Mono", Consolas, monospace; padding: 3px 10px; border-left: 3px solid #e6a817; }
+pre { margin: 0 0 18px; background: #fffdf0; border-left: 3px solid #e6a817; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+pre code { background: none; color: #000; padding: 0; font-size: inherit; }
+pre .k { color: #b8860b; font-weight: 600; }
+pre .s { color: #2e7d32; }
+pre .v { color: #6a1b9a; font-style: italic; }
+pre .c { color: #6a6a6a; font-style: italic; }
+pre .f { color: #1565c0; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14.5px; }
+thead th { background: #e6a817; color: #1c1c1c; text-align: left; padding: 8px 10px; }
+td { padding: 8px 10px; border-bottom: 1px solid #e7e2d6; vertical-align: top; }
+.warn { background: #fff8e1; border-left: 3px solid #e6a817; padding: 12px 16px; margin: 0 0 18px; }
+.ok { background: #e8f5e9; border-left: 3px solid #2e7d32; padding: 12px 16px; margin: 0 0 18px; }
+@media print {
+  @page { size: A4; margin: 14mm 0; }
+  body { font-size: 11pt; }
+  .page { max-width: none; padding: 0 12mm; }
+  pre { white-space: pre-wrap; }
+  pre, table, .warn, .ok, .summary, .toc { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="cover">
+<p class="kicker">Rosa dei venti</p>
+<h1>F4: ambiente e agricoltura</h1>
+<p class="subtitle">Chi sta sottovento, quando trattare, dove piantare una siepe.</p>
+<p class="meta">26 dicembre 2026</p>
+</header>
+
+<div class="summary"><p><strong>In sintesi.</strong> Tre strumenti: mappa delle zone sottovento, barriere frangivento e ore adatte ai trattamenti nei prossimi tre giorni.</p></div>
+
+<nav class="toc"><strong>Indice</strong>
+<ol>
+<li><a href="#s1">Zone sottovento</a></li>
+<li><a href="#s2">Barriere frangivento</a></li>
+<li><a href="#s3">Trattamenti e deriva</a></li>
+<li><a href="#s4">Che cosa è stato provato</a></li>
+</ol></nav>
+
+<h2 id="s1">1. Zone sottovento</h2>
+<ol>
+<li>Tocca la mappa per mettere l'impianto e il punto abitato.</li>
+<li>Regola l'ampiezza del settore.</li>
+<li>Leggi quante ore il punto è sottovento, quante con vento debole e in quali ore del giorno.</li>
+</ol>
+<p>Il vento si nomina per la provenienza: quello da nord porta l'aria verso sud. Gli spicchi sulla mappa sono quindi opposti ai petali della rosa.</p>
+<div class="warn"><strong>Limite.</strong> Mostra dove va l'aria, non quanto inquinante arriva. Il modello di dispersione è rimandato, come deciso, e il risultato non vale come valutazione ambientale.</div>
+<h2 id="s2">2. Barriere frangivento</h2>
+<p>L'app considera solo i venti oltre la soglia e cerca l'asse che li riceve più vicino alla perpendicolare. La zona protetta è lunga 10 volte l'altezza della barriera, 2 volte sopravento, come nella norma dell'USDA. Una siepe con densità del 40-60% protegge più lontano di un muro.</p>
+<h2 id="s3">3. Trattamenti e deriva</h2>
+<p>Per ogni ora il giudizio nasce da regole visibili:</p>
+<table>
+<thead><tr><th>Condizione</th><th>Giudizio</th></tr></thead>
+<tbody>
+<tr><td>vento oltre 5 m/s</td><td>da evitare</td></tr>
+<tr><td>vento fra 3 e 5 m/s</td><td>da evitare finché non cala</td></tr>
+<tr><td>vento sotto 1 m/s</td><td>cautela: possibile inversione termica</td></tr>
+<tr><td>sotto 10 °C, sopra 25 °C, umidità sotto 50%</td><td>cautela</td></tr>
+<tr><td>pioggia, o vento verso l'area sensibile</td><td>da evitare</td></tr>
+</tbody>
+</table>
+<p>Le soglie sono modificabili. Quelle iniziali vengono dalle buone pratiche dell'Università di Torino, citate nella pagina.</p>
+<div class="warn"><strong>Prima di tutto l'etichetta.</strong> Contano l'etichetta del prodotto e le norme locali. Il vento va misurato in campo: la previsione serve a organizzarsi.</div>
+<h2 id="s4">4. Che cosa è stato provato</h2>
+<table>
+<thead><tr><th>Prova</th><th>Esito</th></tr></thead>
+<tbody>
+<tr><td>Vento costante da nord</td><td>sottovento solo il punto a sud</td></tr>
+<tr><td>Vento da est e da ovest</td><td>barriera nord-sud</td></tr>
+<tr><td>Soglie dei trattamenti</td><td>ogni regola provata sul limite</td></tr>
+<tr><td>Mappa</td><td>funziona; lo sfondo OpenStreetMap non è stato verificato qui</td></tr>
+</tbody>
+</table>
+<div class="warn"><strong>Da controllare.</strong> Le prove usano dati finti nella forma descritta dalla documentazione di Open-Meteo, perché l'ambiente di sviluppo non raggiunge quel servizio. La prima apertura della pagina Dati è la prova con i dati veri.</div>
+</div>
+</body>
+</html>

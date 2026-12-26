@@ -11,9 +11,15 @@ Per orientarsi con la rosa dei venti e studiare il vento: dal nome delle direzio
 - **Rosa a 16 venti** che si orienta con il telefono. In piano è una bussola, alzata mostra l'orizzonte. Sul computer si trascina.
 - **Nord geografico**, non magnetico: la declinazione è calcolata con il World Magnetic Model 2025.
 - **Schede dei venti** con origine del nome, carattere, stagione, zone e fonti. Comprende Bora e Föhn.
-- **Metodo**: come si passa dai sensori alla direzione, con idea e derivazione.
+- **Vista 3D** della rosa classica e di quella statistica: con il telefono lo schermo diventa una finestra sulla rosa.
+- **Dati**: rosa statistica di qualunque luogo con fino a dieci anni di vento orario, oppure con il CSV di una stazione. Esporta PNG e CSV.
+- **Strumenti**: energia eolica, ventilazione naturale, zone sottovento, frangivento, trattamenti agricoli, vela, piste di volo, spot. Ognuno dichiara formula, ipotesi, limiti e fonti.
+- **Studio** a livello universitario: nove capitoli con derivazioni, laboratori, esercizi svolti e quiz.
+- **Ricerca nei testi** senza rete e, solo sul PC, **chat** che cita i brani usati, rifiuta le domande fuori tema e ha un tetto di spesa.
 
-In sviluppo: rosa statistica con dati reali, strumenti di calcolo, sezione di studio, chat. Il piano è in [docs/progetto.md](docs/progetto.md).
+![La rosa in tre dimensioni](docs/img/rosa-3d.png)
+
+Il piano e le decisioni sono in [docs/progetto.md](docs/progetto.md), una guida per fase in `docs/`.
 
 ## Avvio sul PC
 
@@ -28,21 +34,25 @@ npm run dev
 npm test
 ```
 
+La chat richiede una chiave Anthropic o OpenAI in `secrets/`. Tetti predefiniti: 3 € a settimana e 20 domande al giorno, modificabili in `.env` con `WEEKLY_MAX_EUR` e `DAILY_MAX_REQUESTS`.
+
 ## Struttura
 
 | Cartella | Contenuto |
 |---|---|
-| `frontend/src/engine` | calcoli: puntamento, nord, campo magnetico, settori |
-| `frontend/src/data` | schede dei venti con le fonti, luoghi, coefficienti del modello |
-| `backend` | Spring Boot: stato dell'app, in seguito ricerca e chat |
+| `frontend/src/engine` | calcoli: puntamento, campo magnetico, statistica circolare, strumenti, ricerca |
+| `frontend/src/data` | testi di schede, strumenti, capitoli e quiz con le fonti; accesso ai dati |
+| `backend` | Spring Boot: ricerca con pgvector, chat, limiti di spesa |
 | `docs` | progetto e una guida per fase |
 
 ## Precisione
 
-`npm test` confronta il campo magnetico con i 100 valori di prova pubblicati dalla NOAA e controlla le direzioni con sensori simulati. La bussola di un telefono può sbagliare di 10-20 gradi: l'app serve a orientarsi e a studiare, non a navigare.
+`npm test` confronta il campo magnetico con i 100 valori di prova pubblicati dalla NOAA controlla le direzioni con sensori simulati e la statistica con risultati calcolati da numpy e scipy. I dati online sono medie orarie di modelli con maglie di 9-25 km. La bussola di un telefono può sbagliare di 10-20 gradi: l'app serve a orientarsi e a studiare, non a navigare.
 
 I testi sono scritti con l'aiuto dell'AI a partire dalle fonti indicate e non sono rivisti da uno specialista.
 
-## Licenza
+## Dati e licenza
+
+Dati meteo di [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0, uso non commerciale. Mappe © OpenStreetMap.
 
 Codice con licenza MIT. I coefficienti del World Magnetic Model sono di pubblico dominio (NOAA e British Geological Survey).

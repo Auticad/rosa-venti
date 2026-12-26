@@ -9,3 +9,5 @@ export const PLACES: Place[] = [
   { name: 'Palermo', lat: 38.116, lon: 13.361 },
   { name: 'Bolzano', lat: 46.498, lon: 11.354 },
 ]
+export const samePlace = (a: Place, b: Place) => Math.abs(a.lat - b.lat) < 0.005 && Math.abs(a.lon - b.lon) < 0.005
+export const fileOf = (p: Place) => `${p.name.toLowerCase()}.json`

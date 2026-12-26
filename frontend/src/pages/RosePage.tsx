@@ -1,16 +1,17 @@
-import { useState } from 'react'
+import { Suspense, lazy, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Compass from '../components/Compass'
 import Horizon from '../components/Horizon'
 import PlacePicker from '../components/PlacePicker'
+import { useWind } from '../components/WindData'
 import { useDirection, type Direction } from '../components/useDirection'
-import { PLACES, type Place } from '../data/places'
 import { ROSE } from '../data/winds'
 import { declinationAt } from '../engine/magnetic.ts'
 import { ABBR, degreesOf, formatDegrees, sectorOf, towards, wholeDegrees } from '../engine/rose.ts'
 import { load, save } from '../storage'
 
-type View = 'auto' | 'bussola' | 'orizzonte'
+const Rose3D = lazy(() => import('../components/Rose3D'))
+type View = 'auto' | 'bussola' | '3d' | 'orizzonte'
 
 function note(d: Direction): string {
   switch (d.sensors) {
@@ -25,9 +26,9 @@ function note(d: Direction): string {
 }
 
 export default function RosePage() {
-  const [place, setPlace] = useState<Place>(() => load('luogo', PLACES[0]))
+  const { place, setPlace } = useWind()
   const [selected, setSelected] = useState<number | null>(null)
-  const [view, setView] = useState<View>('auto')
+  const [view, setView] = useState<View>(() => load('vista', 'auto' as View))
   const declination = declinationAt(place.lat, place.lon)
   const d = useDirection(declination)
 
@@ -35,7 +36,7 @@ export default function RosePage() {
   const sensing = d.sensors === 'attivi'
   const showHorizon = view === 'orizzonte' || (view === 'auto' && sensing && d.posture === 'alzato')
   const toggle = (i: number) => setSelected((s) => (s === i ? null : i))
-  const change = (p: Place) => { setPlace(p); save('luogo', p) }
+  const show = (v: View) => { setView(v); save('vista', v) }
 
   return (
     <div className="rose-grid">
@@ -44,8 +45,9 @@ export default function RosePage() {
           <p className="heading-read"><strong>{wholeDegrees(d.heading)}°</strong> {ABBR[facing]}</p>
           <p className="text-secondary mb-0">Da qui soffia {ROSE[facing].name}</p>
         </div>
-        {showHorizon
-          ? <Horizon basis={d.basis} selected={sector} onSelect={toggle} onRotate={d.rotate} />
+        {view === '3d'
+          ? <Suspense fallback={<div className="rose3d loading">Preparo la vista 3D...</div>}><Rose3D heading={d.heading} basis={sensing ? d.basis : null} selected={sector} onSelect={toggle} onRotate={d.rotate} /></Suspense>
+          : showHorizon ? <Horizon basis={d.basis} selected={sector} onSelect={toggle} onRotate={d.rotate} />
           : <Compass heading={d.heading} selected={sector} onSelect={toggle} onRotate={d.rotate} />}
         <div className="card-body pt-2">
           <div className="d-flex flex-wrap gap-2 align-items-center">
@@ -53,11 +55,11 @@ export default function RosePage() {
               ? <button type="button" className="btn" onClick={d.stop}>Ferma i sensori</button>
               : <button type="button" className="btn btn-primary" onClick={() => void d.start()}>Usa il telefono</button>}
             <div className="btn-group" role="group" aria-label="Vista">
-              {([['auto', 'Automatica'], ['bussola', 'Bussola'], ['orizzonte', 'Orizzonte']] as const).map(([k, label]) =>
-                <button key={k} type="button" className={`btn${view === k ? ' active' : ''}`} aria-pressed={view === k} onClick={() => setView(k)}>{label}</button>)}
+              {([['auto', 'Automatica'], ['bussola', 'Bussola'], ['3d', '3D'], ['orizzonte', 'Orizzonte']] as const).map(([k, label]) =>
+                <button key={k} type="button" className={`btn${view === k ? ' active' : ''}`} aria-pressed={view === k} onClick={() => show(k)}>{label}</button>)}
             </div>
           </div>
-          <p className="text-secondary mt-3 mb-0" role="status">{note(d)}</p>
+          <p className="text-secondary mt-3 mb-0" role="status">{view === '3d' && (sensing ? 'Il telefono è una finestra sulla rosa: inclinalo e giraci attorno. ' : 'Trascina in ogni direzione per girare e inclinare. ')}{note(d)}</p>
           {sensing && <p className="text-secondary mt-1 mb-0">
             {d.accuracy !== null && `Errore stimato dal telefono: ${Math.round(d.accuracy)}°. `}
             {Math.abs(d.correction) >= 0.5 && <>Correzione a mano: {d.correction > 0 ? '+' : '−'}{Math.abs(Math.round(d.correction))}°. <button type="button" className="btn btn-link p-0 align-baseline" onClick={d.resetCorrection}>Azzera</button></>}
@@ -82,8 +84,8 @@ export default function RosePage() {
         <section className="card">
           <div className="card-body">
             <h2 className="card-title">Nord vero e nord magnetico</h2>
-            <PlacePicker place={place} onPlace={change} />
-            <p className="mt-3 mb-0">Qui la bussola punta {formatDegrees(Math.abs(declination))} a {declination >= 0 ? 'est' : 'ovest'} del nord geografico. L'app ne tiene già conto. <Link to="/metodo">Come funziona</Link></p>
+            <PlacePicker place={place} onPlace={setPlace} />
+            <p className="mt-3 mb-0">Qui la bussola punta {formatDegrees(Math.abs(declination))} a {declination >= 0 ? 'est' : 'ovest'} del nord geografico. L'app ne tiene già conto. <Link to="/studio/direzioni">Come funziona</Link></p>
           </div>
         </section>
         <p className="text-secondary mb-0">Per orientarsi, non per navigare: la bussola di un telefono può sbagliare di 10-20 gradi.</p>

@@ -13,9 +13,9 @@
 
     <groupId>it.rosaventi</groupId>
     <artifactId>rosa-venti-backend</artifactId>
-    <version>0.1.0</version>
+    <version>1.0.0</version>
     <name>rosa-venti-backend</name>
-    <description>rosa-venti: stato dell'app; la chat arriva con la fase F7</description>
+    <description>rosa-venti: ricerca nei testi dell'app e chat con tetti di spesa</description>
 
     <properties>
         <java.version>21</java.version>
