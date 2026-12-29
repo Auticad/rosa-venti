@@ -36,7 +36,7 @@ npm run dev
 npm test
 ```
 
-La chat richiede una chiave Anthropic o OpenAI in `secrets/`. Tetti predefiniti: 3 € a settimana e 20 domande al giorno, modificabili in `.env` con `WEEKLY_MAX_EUR` e `DAILY_MAX_REQUESTS`.
+La chat richiede una chiave Anthropic o OpenAI nelle variabili d'ambiente `APP_ANTHROPIC_API_KEY` e `OPENAI_API_KEY`. Tetti predefiniti: 3 € a settimana e 20 domande al giorno, modificabili in `.env` con `WEEKLY_MAX_EUR` e `DAILY_MAX_REQUESTS`.
 
 ## Struttura
 
